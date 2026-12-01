@@ -87,3 +87,31 @@ export function exportarBoleto(pedidos) {
   }
   return { arquivo: planilha(abas), nome: `boletos-${carimbo()}.xlsx`, quantos: lista.length };
 }
+
+/* Doações de itens (página /itens): uma linha por doação, com o status, e uma aba com o total de cada item. */
+const STATUS_DOACAO = { "aguardando-boleto": "Boleto registrado", aguardando: "Aguardando pagamento", pago: "Pago", "em análise": "Em análise", recusado: "Recusado", cancelado: "Cancelado" };
+export function exportarDoacoes(doacoes) {
+  const lista = [...doacoes].sort((a, b) => (a.criadoEm || 0) - (b.criadoEm || 0));
+  const formaD = (d) => (d.forma === "boleto" ? `Boleto ${d.pagamento?.parcelas || 1}x` : ["PagBank", METODO[d.pagamento?.metodo]].filter(Boolean).join(" · "));
+  const colunas = [
+    { titulo: "Data", tipo: "data", largura: 17 }, { titulo: "Doação", largura: 22 }, { titulo: "Nome", largura: 32 }, { titulo: "Status", largura: 22 },
+    { titulo: "Pagamento", largura: 22 }, { titulo: "Celular", largura: 16 }, { titulo: "E-mail", largura: 28 }, { titulo: "Itens", largura: 50 },
+    { titulo: "Unidades", tipo: "inteiro", largura: 10 }, { titulo: "Total", tipo: "moeda", largura: 13 },
+  ];
+  const linhas = lista.map((d) => [d.criadoEm, d.ref, d.cliente?.nome, STATUS_DOACAO[d.status] || d.status, formaD(d), celular(d.cliente), d.cliente?.email || "",
+    (d.itens || []).map((i) => `${i.qtd}× ${i.nome}`).join("; "), d.unidades || 0, d.total || 0]);
+  const valem = lista.filter((d) => !["cancelado", "recusado", "aguardando"].includes(d.status));
+  const porItem = new Map();
+  for (const d of valem) for (const i of d.itens || []) { const x = porItem.get(i.id) || { nome: i.nome, qtd: 0, valor: 0 }; x.qtd += i.qtd; x.valor += i.qtd * i.unitario; porItem.set(i.id, x); }
+  const itens = [...porItem.values()].sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
+  return {
+    arquivo: planilha([
+      { nome: "Doações", colunas, linhas, rodape: [["Total", `${lista.length} doação(ões)`, "", "", "", "", "", "", lista.reduce((s, d) => s + (d.unidades || 0), 0), lista.reduce((s, d) => s + (d.total || 0), 0)],
+        ["Inclui todas as doações (também canceladas e pagamentos não concluídos): veja a coluna Status."]] },
+      { nome: "Por item", colunas: [{ titulo: "Item", largura: 40 }, { titulo: "Unidades", tipo: "inteiro", largura: 11 }, { titulo: "Valor", tipo: "moeda", largura: 14 }],
+        linhas: itens.map((x) => [x.nome, x.qtd, x.valor]), rodape: [["Total", itens.reduce((s, x) => s + x.qtd, 0), itens.reduce((s, x) => s + x.valor, 0)],
+        ["Conta boletos registrados e pagamentos confirmados (sem cancelados e sem pagamentos em aberto)."]] },
+    ]),
+    nome: `doacoes-itens-${carimbo()}.xlsx`, quantos: lista.length,
+  };
+}

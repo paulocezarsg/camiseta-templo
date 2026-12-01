@@ -225,3 +225,13 @@ Na Vercel ficam as variáveis abaixo. O token sai do PagBank, em **Vendas → In
 | `SITE_URL` | Opcional. Endereço público da loja (`https://camiseta.cruzeirogestao.com.br`), usado no retorno e nas notificações. |
 
 O PagBank hospeda a tela de pagamento (os dados do cartão nunca passam pelo nosso servidor) e avisa o pagamento em `api/pagbank-webhook.js`, que atualiza o pedido na planilha.
+
+## Itens para o novo templo (página /itens)
+
+Catálogo de doação no estilo lista de presentes: cada item mostra foto, preço por unidade, quanto o templo precisa e uma barra de quanto já foi doado. A pessoa junta itens na **Minha lista** e doa com **Pix ou cartão** (PagBank, até 10x; até 3x sem juros) ou, se for sócia, no **boleto** (em até 3x, no boleto do mês subsequente). Abaixo do catálogo ficam as seções Palavras, Um convite, Vídeo e O templo, iguais às da loja.
+
+**Preços e quantidades:** em `catalogo.js`, cada item tem `preco` (em centavos, por unidade) e `precisa` (quantas unidades o templo precisa). Enquanto algum dos dois estiver `null`, o item aparece com "Valor a definir" e o botão "Em breve" (não dá para doar). Os nomes, as categorias e a unidade ("unidade", "barra", "m²", "lata") também ficam ali. Fotos novas vão em `fotos/itens/` (fundo branco, quadradas).
+
+**Contagem:** o site conta como doado o boleto registrado, o pagamento confirmado (ou em análise) e, por 1 hora, o checkout do PagBank ainda não pago (para duas pessoas não doarem a mesma última unidade). Quando um item chega à quantidade, ele aparece como "Já doado" e o servidor não aceita mais doações dele.
+
+**Painel:** a aba **Itens do templo** mostra o arrecadado, as doações (com ficha, cancelamento e reativação) e o progresso de cada item, e exporta a planilha das doações. As doações no boleto entram no **Exportar → Para o boleto**, somadas às da camiseta de cada sócio. As doações ficam guardadas à parte (`cam:doacao:*`), fora dos pedidos da camiseta, da produção e da planilha do admin.

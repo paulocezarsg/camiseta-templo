@@ -133,3 +133,22 @@ export async function listarPedidos(max = 2000) {
   const textos = await redis("MGET", ...refs.map(chavePedido));
   return textos.map((t) => { try { return JSON.parse(t); } catch { return null; } }).filter(Boolean);
 }
+
+/* ===================== doações de itens (página /itens) ===================== */
+// guardadas à parte dos pedidos da camiseta, para não misturar com produção, lotes e planilha
+const chaveDoacao = (ref) => "cam:doacao:" + ref;
+const LISTA_DOACOES = "cam:doacoes";
+export async function salvarDoacao(d) {
+  await redis("SET", chaveDoacao(d.ref), JSON.stringify(d));
+  await redis("ZADD", LISTA_DOACOES, d.criadoEm, d.ref);
+}
+export async function lerDoacao(ref) {
+  const t = await redis("GET", chaveDoacao(ref));
+  try { return t ? JSON.parse(t) : null; } catch { return null; }
+}
+export async function listarDoacoes(max = 2000) {
+  const refs = await redis("ZRANGE", LISTA_DOACOES, 0, max - 1, "REV");
+  if (!refs?.length) return [];
+  const textos = await redis("MGET", ...refs.map(chaveDoacao));
+  return textos.map((t) => { try { return JSON.parse(t); } catch { return null; } }).filter(Boolean);
+}

@@ -15,11 +15,11 @@
      "desfazer-lote" { id, ref?, por }, "entrega" { ref, entregue, rastreio, por }.
    Exportar (Excel): "exportar" { tipo: "todos" | "boleto" }.
    Beta: "beta-listar", "beta-salvar" { colecao, item, por }, "beta-excluir" { colecao, id }. */
-import { HttpError, json, rota, readJSON, bancoPronto, dentroDoLimite, redis, ipDe, listarPedidos, lerPedido, salvarPedido, confereSenha, linha } from "./_lib.js";
+import { HttpError, json, rota, readJSON, bancoPronto, dentroDoLimite, redis, ipDe, listarPedidos, lerPedido, salvarPedido, confereSenha, linha, listarDoacoes, lerDoacao, salvarDoacao } from "./_lib.js";
 import { lerItens, itensParaSalvar, lerEntrega, entregaParaSalvar, cadastroPorNome, nomesCadastrados, mesmoNome } from "./_pedido.js";
 import { PRODUTO, PAGAMENTO, RETIRADA, parcelasDe } from "../produto.js";
 import { pixCopiaECola, txidDoPedido } from "../pix.js";
-import { exportarTodos, exportarBoleto } from "./_exportar.js";
+import { exportarTodos, exportarBoleto, exportarDoacoes } from "./_exportar.js";
 import { listarLotes, criarLote, mudarStatusLote, desfazerLote, marcarEntrega, listarBeta, salvarBeta, excluirBeta } from "./_gestao.js";
 
 const HASH_SENHA = "SiCElJgKOvTJ3Ofr/88GXQ==:CIpHfa9Q/vSEU1G+j1N41NaXK7TAeVQHaotRfuOcc+8="; // hash da senha do painel
@@ -186,12 +186,36 @@ async function bonificar(body) {
   return registrar(pedido, novo, por, [{ campo: "Bonificação", de: "—", para: motivo ? `Bonificado · ${motivo}` : "Bonificado" }]);
 }
 
+/* Doações de itens: cancelar (sai das somas e libera as unidades) ou reativar. Valem para o boleto e para o PagBank
+   ainda não pago (um pagamento confirmado no PagBank só é desfeito pelo estorno lá, que avisa sozinho). */
+async function mexerDoacao(body, cancelar, por) {
+  const d = await lerDoacao(linha(body.ref, 60));
+  if (!d) throw new HttpError(404, "Doação não encontrada.");
+  const agora = Date.now();
+  if (cancelar) {
+    if (d.status === "cancelado") throw new HttpError(400, "Esta doação já está cancelada.");
+    if (["pago", "em análise"].includes(d.status)) throw new HttpError(400, "Pagamento já confirmado no PagBank: para cancelar, faça o estorno lá.");
+    const motivo = linha(body.motivo, 300);
+    const novo = { ...d, status: "cancelado", cancelamento: { em: agora, por, motivo }, statusAntes: d.status };
+    novo.alteracoes = [...(d.alteracoes || []), { em: agora, por, mudancas: [{ campo: "Status", de: d.status, para: "Cancelado" }, ...(motivo ? [{ campo: "Motivo do cancelamento", de: "—", para: motivo }] : [])] }];
+    novo.historico = [...(d.historico || []), { em: agora, status: "cancelado" }];
+    await salvarDoacao(novo);
+    return novo;
+  }
+  if (d.status !== "cancelado") throw new HttpError(400, "Esta doação não está cancelada.");
+  const { cancelamento, statusAntes, ...resto } = d;
+  const status = d.forma === "boleto" ? "aguardando-boleto" : statusAntes || "aguardando";
+  const novo = { ...resto, status, alteracoes: [...(d.alteracoes || []), { em: agora, por, mudancas: [{ campo: "Status", de: "Cancelado", para: status }] }], historico: [...(d.historico || []), { em: agora, status }] };
+  await salvarDoacao(novo);
+  return novo;
+}
+
 const POST = async (req) => {
   const body = await readJSON(req, 20_000);
   await exigirSenha(req, body.senha);
   if (body.acao === "listar") {
     const pedidos = (await listarPedidos()).sort((a, b) => (b.criadoEm || 0) - (a.criadoEm || 0));
-    return json({ pedidos, cadastrados: nomesCadastrados(), lotes: await listarLotes(), agora: Date.now() });
+    return json({ pedidos, doacoes: await listarDoacoes(), cadastrados: nomesCadastrados(), lotes: await listarLotes(), agora: Date.now() });
   }
   // produção e beta: quem está mexendo (obrigatório nas ações que mudam algo)
   const quem = () => {
@@ -205,7 +229,9 @@ const POST = async (req) => {
   if (body.acao === "entrega") return json({ pedido: await marcarEntrega(body, quem()) });
   if (body.acao === "exportar") {
     const pedidos = await listarPedidos();
-    const { arquivo, nome, quantos } = body.tipo === "boleto" ? exportarBoleto(pedidos) : exportarTodos(pedidos, await listarLotes());
+    // o boleto do sócio junta a camiseta e os itens doados no boleto
+    const { arquivo, nome, quantos } = body.tipo === "boleto" ? exportarBoleto([...pedidos, ...(await listarDoacoes())])
+      : body.tipo === "itens" ? exportarDoacoes(await listarDoacoes()) : exportarTodos(pedidos, await listarLotes());
     return new Response(arquivo, { headers: {
       "Content-Type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
       "Content-Disposition": `attachment; filename="${nome}"`, "Cache-Control": "no-store", "X-Linhas": String(quantos),
@@ -219,6 +245,7 @@ const POST = async (req) => {
   if (body.acao === "reativar") return json({ pedido: await reativar(body) });
   if (body.acao === "confirmar-pix") return json({ pedido: await confirmarPix(body) });
   if (body.acao === "forma") return json({ pedido: await trocarForma(body) });
+  if (body.acao === "doacao-cancelar" || body.acao === "doacao-reativar") return json({ doacao: await mexerDoacao(body, body.acao === "doacao-cancelar", quem()) });
   if (body.acao === "bonificar") return json({ pedido: await bonificar(body) });
   throw new HttpError(400, "Ação inválida.");
 };

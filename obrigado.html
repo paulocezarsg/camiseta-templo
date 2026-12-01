@@ -125,6 +125,20 @@ a.btn:hover{background:var(--cafe-3)}
   }
   try { localStorage.removeItem("eb-sacola"); } catch { /* sem armazenamento */ }
 
+  // doação de itens para o templo (página /itens): referência IT-...
+  const doacao = valido && ref.startsWith("IT-");
+  if (doacao) {
+    document.title = "Obrigado pela sua doação · Núcleo Estrela Bonita";
+    document.querySelector("h1").textContent = "Obrigado! Sua doação ajuda a equipar o novo templo.";
+    $("intro").textContent = "Recebemos a sua doação. Assim que o PagBank confirmar o pagamento, ela entra na conta do item.";
+    $("pedido").firstChild.textContent = "Doação ";
+    const passos = $("passos").querySelectorAll("li");
+    passos[0].innerHTML = "<span>1</span>Pix e cartão costumam ser confirmados em minutos.";
+    passos[1].innerHTML = "<span>2</span>O PagBank envia o comprovante para o seu e-mail.";
+    passos[2].innerHTML = "<span>3</span>Com a doação confirmada, o núcleo faz a compra do item para o templo.";
+    const voltar = document.querySelector("a.btn"); voltar.href = "/itens"; voltar.textContent = "Voltar para a lista de itens";
+  }
+
   // pedido no boleto: o valor vai no boleto do mês subsequente (cada parcela no boleto de um mês)
   if (busca.get("forma") === "boleto") {
     const brl = (c) => (c / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -132,7 +146,7 @@ a.btn:hover{background:var(--cafe-3)}
     try { ultimo = JSON.parse(localStorage.getItem("eb-ultimo-pedido") || "null"); } catch { /* sem armazenamento */ }
     const p = ultimo && ultimo.referencia === ref && Array.isArray(ultimo.parcelas) ? ultimo : null;
     const n = p ? p.parcelas.length : 1;
-    $("intro").textContent = "Seu pedido foi registrado.";
+    $("intro").textContent = doacao ? "Sua doação foi registrada." : "Seu pedido foi registrado.";
     if (p) {
       const quem = el("div"); quem.className = "quem";
       quem.append("Em nome de ", el("b", p.nome || ""));

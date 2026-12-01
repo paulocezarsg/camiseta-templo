@@ -2,7 +2,7 @@
    A autenticidade é conferida pelo cabeçalho x-authenticity-token = sha256(PAGBANK_TOKEN + "-" + corpo).
    O status e a forma de pagamento são gravados no pedido, que aparece no acesso admin. */
 import { createHash, timingSafeEqual } from "node:crypto";
-import { HttpError, json, rota, bancoPronto, lerPedido, salvarPedido } from "./_lib.js";
+import { HttpError, json, rota, bancoPronto, lerPedido, salvarPedido, lerDoacao, salvarDoacao } from "./_lib.js";
 
 const STATUS = { PAID: "pago", AUTHORIZED: "pago", AVAILABLE: "pago", IN_ANALYSIS: "em análise", WAITING: "aguardando", DECLINED: "recusado", CANCELED: "cancelado" };
 
@@ -20,7 +20,8 @@ const POST = async (req) => {
   console.log("PagBank:", ordem.reference_id, ordem.id, cobrancas.map((c) => `${c.status} ${c.payment_method?.type || ""} ${c.amount?.value ?? ""}`.trim()).join(" | ") || "sem cobrança");
 
   if (bancoPronto() && ordem.reference_id) {
-    const pedido = await lerPedido(String(ordem.reference_id).slice(0, 60));
+    const ref = String(ordem.reference_id).slice(0, 60), doacao = ref.startsWith("IT-");
+    const pedido = await (doacao ? lerDoacao : lerPedido)(ref);
     if (!pedido) { console.warn("Pedido não encontrado no banco:", ordem.reference_id); return json({ ok: true }); }
     // a cobrança paga vale sobre as outras; senão, a mais recente
     const c = cobrancas.find((x) => STATUS[x.status] === "pago") || cobrancas.at(-1);
@@ -44,7 +45,7 @@ const POST = async (req) => {
         pagoEm: c.paid_at || (status === "pago" ? new Date().toISOString() : null),
         ordemId: ordem.id || null,
       };
-      await salvarPedido(pedido);
+      await (doacao ? salvarDoacao : salvarPedido)(pedido);
     }
   }
   return json({ ok: true });

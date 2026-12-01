@@ -559,6 +559,21 @@ button.kpi:hover{transform:translateY(-1px);box-shadow:0 1px 2px rgba(69,27,10,.
 .op-forma:has(input:focus-visible){outline:2px solid var(--mostarda);outline-offset:2px}
 @media (max-width:520px){.formas-op{grid-template-columns:1fr}}
 
+
+/* ---------- itens do templo ---------- */
+@media (max-width:900px){.nav .so-pc{display:none}}
+.doacoes-tab{--cols:minmax(170px,1.3fr) minmax(150px,1.5fr) 110px 110px 170px;border:0;border-radius:12px}
+.prog-itens{display:grid;gap:10px;max-height:560px;overflow:auto;padding-right:4px}
+.prog-cat{margin-top:6px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--suave)}
+.prog-it{display:flex;gap:10px;align-items:center}
+.prog-it img{flex:none;width:40px;height:40px;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1px var(--borda);object-fit:contain;padding:3px}
+.prog-it>span{flex:1;min-width:0;display:grid;gap:4px}
+.prog-it b{font-size:13px;font-weight:600;color:var(--cafe);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog-it .trilho{height:6px;border-radius:99px;background:#f3eadc;overflow:hidden}
+.prog-it .trilho i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#c4831c,var(--mostarda))}
+.prog-it small{font-size:11.5px;color:var(--suave)}
+@media (max-width:900px){.doacoes-tab .tab-lin{grid-template-columns:1fr auto}}
+
 /* ---------- tipografia do painel (CRM): Inter ---------- */
 .app,.ficha,.modal,.toast{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-feature-settings:"cv11","ss01";letter-spacing:-.006em}
 .app h1,.app h2,.app h3,.ficha h2,.modal h2,.app .kpi .num,.app .tam b,.marca b{font-family:Inter,system-ui,sans-serif;letter-spacing:-.022em}
@@ -719,6 +734,7 @@ button.kpi:hover{transform:translateY(-1px);box-shadow:0 1px 2px rgba(69,27,10,.
       <button type="button" data-view="pedidos"><svg class="ico"><use href="#i-lista"/></svg><span>Pedidos</span><em class="bolha" data-bolha-pix hidden></em></button>
       <button type="button" data-view="clientes"><svg class="ico"><use href="#i-pessoas"/></svg><span>Clientes</span></button>
       <button type="button" data-view="producao"><svg class="ico"><use href="#i-caixa"/></svg><span>Produção</span><em class="bolha aviso-b" data-bolha-prod hidden></em></button>
+      <button type="button" data-view="itens"><svg class="ico"><use href="#i-presente"/></svg><span>Itens<span class="so-pc"> do templo</span></span></button>
       <div class="nav-beta">
         <button type="button" class="beta-toggle" data-beta-toggle aria-expanded="false" aria-controls="beta-sub"><svg class="ico"><use href="#i-frasco"/></svg><span>Em beta</span><em class="tag-beta">BETA</em><svg class="ico seta"><use href="#i-seta-baixo"/></svg></button>
         <div class="nav beta-sub" id="beta-sub" data-beta-sub hidden>
@@ -825,6 +841,7 @@ button.kpi:hover{transform:translateY(-1px);box-shadow:0 1px 2px rgba(69,27,10,.
 <script type="module">
 import { PRODUTO, PAGAMENTO, RETIRADA, parcelasDe, modeloDe, precoDoModelo } from "./produto.js";
 import { calcularFrete } from "./correios.js";
+import { ITENS, CATEGORIAS as CATEGORIAS_ITENS, itemAberto, doacaoFirme, contaDoacao } from "./catalogo.js";
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -931,7 +948,7 @@ formPainel.addEventListener("submit", async (e) => {
   b.disabled = true; b.innerHTML = '<span class="giro"></span><span>Entrando…</span>'; msgPainel.hidden = true;
   try {
     const d = await api({ acao: "listar", senha });
-    st.senha = senha; st.pedidos = d.pedidos; st.lotes = d.lotes || []; st.cadastrados = d.cadastrados || [];
+    st.senha = senha; st.pedidos = d.pedidos; st.lotes = d.lotes || []; st.doacoes = d.doacoes || []; st.cadastrados = d.cadastrados || [];
     $("#cadastrados").innerHTML = d.cadastrados.map((n) => `<option value="${esc(n)}"></option>`).join("");
     formPainel.elements.senha.value = "";
     mostrarPainel(true); desenhar();
@@ -940,7 +957,7 @@ formPainel.addEventListener("submit", async (e) => {
   } finally { b.disabled = false; b.innerHTML = rot; }
 });
 async function atualizar() {
-  try { const d = await api({ acao: "listar", senha: st.senha }); st.pedidos = d.pedidos; st.lotes = d.lotes || []; st.cadastrados = d.cadastrados || st.cadastrados; if (st.beta) st.beta = await gapi({ acao: "beta-listar" }); desenhar(); avisar("Lista atualizada."); }
+  try { const d = await api({ acao: "listar", senha: st.senha }); st.pedidos = d.pedidos; st.lotes = d.lotes || []; st.doacoes = d.doacoes || []; st.cadastrados = d.cadastrados || st.cadastrados; if (st.beta) st.beta = await gapi({ acao: "beta-listar" }); desenhar(); avisar("Lista atualizada."); }
   catch (err) { if (err.status === 401) sair("A senha do painel mudou. Entre de novo."); else avisar(erroDeRede(err)); }
 }
 function sair(texto) {
@@ -953,7 +970,7 @@ $$("[data-sair]").forEach((b) => b.addEventListener("click", () => sair()));
 
 /* ===================== painel (CRM) ===================== */
 Object.assign(st, { view: "geral", ordem: "data", entrega: "", aberto: null });
-const TITULOS = { geral: "Visão geral", pedidos: "Pedidos", clientes: "Clientes", producao: "Produção", produtos: "Produtos", servicos: "Serviços", fornecedores: "Fornecedores", financeiro: "Financeiro", dre: "DRE" };
+const TITULOS = { geral: "Visão geral", pedidos: "Pedidos", clientes: "Clientes", producao: "Produção", itens: "Itens do templo", produtos: "Produtos", servicos: "Serviços", fornecedores: "Fornecedores", financeiro: "Financeiro", dre: "DRE" };
 const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
 const brasilia = (ms) => new Date(ms - 3 * 3600_000);
 const diaCurto = (ms) => { const d = brasilia(ms); return `${String(d.getUTCDate()).padStart(2, "0")}/${String(d.getUTCMonth() + 1).padStart(2, "0")}`; };
@@ -993,9 +1010,10 @@ function desenhar() {
   const bolha = $("[data-bolha-pix]"); bolha.hidden = !nPix; bolha.textContent = nPix;
   $("[data-titulo]").textContent = TITULOS[st.view];
   $("[data-resumo]").textContent = `${plural(valem.length, "pedido", "pedidos")} · ${valem.reduce((s, p) => s + (p.pecas || 0), 0)} camisetas · ${brl(valem.reduce((s, p) => s + receita(p), 0))}`;
+  if (st.view === "itens") { const v = (st.doacoes || []).filter(doacaoFirme); $("[data-resumo]").textContent = `${plural(v.length, "doação", "doações")} · ${v.reduce((s, d) => s + (d.unidades || 0), 0)} unidades · ${brl(v.reduce((s, d) => s + (d.total || 0), 0))}`; }
   const pendProd = pecasDe(aguardandoLote()), bp = $("[data-bolha-prod]"); bp.hidden = !pendProd; bp.textContent = pendProd;
   $("[data-titulo]").innerHTML = esc(TITULOS[st.view]) + (VIEWS_BETA.includes(st.view) ? ' <em class="tag-beta">BETA</em>' : "");
-  const html = { geral: telaGeral, pedidos: telaPedidos, clientes: telaClientes, producao: telaProducao, produtos: () => telaCadastro("produtos"), servicos: () => telaCadastro("servicos"), fornecedores: () => telaCadastro("fornecedores"), financeiro: telaFinanceiro, dre: telaDRE }[st.view]();
+  const html = { geral: telaGeral, pedidos: telaPedidos, clientes: telaClientes, producao: telaProducao, itens: telaItens, produtos: () => telaCadastro("produtos"), servicos: () => telaCadastro("servicos"), fornecedores: () => telaCadastro("fornecedores"), financeiro: telaFinanceiro, dre: telaDRE }[st.view]();
   $("[data-secao]").innerHTML = html;
   if (st.aberto) abrirFicha(st.aberto, false);
 }
@@ -1158,7 +1176,7 @@ async function exportar(tipo, botao) {
     setTimeout(() => URL.revokeObjectURL(url), 30_000);
     const n = Number(r.headers.get("x-linhas") || 0);
     st.expAberto = false; desenhar();
-    avisar(tipo === "boleto" ? `Planilha de boletos baixada (${plural(n, "pessoa", "pessoas")}).` : `Planilha com ${plural(n, "pedido", "pedidos")} baixada.`);
+    avisar(tipo === "boleto" ? `Planilha de boletos baixada (${plural(n, "pessoa", "pessoas")}).` : tipo === "itens" ? `Planilha com ${plural(n, "doação", "doações")} baixada.` : `Planilha com ${plural(n, "pedido", "pedidos")} baixada.`);
   } catch (err) {
     avisar(erroDeRede(err));
     if (botao.isConnected) { botao.disabled = false; botao.innerHTML = rot; }
@@ -1235,6 +1253,10 @@ function abrirFicha(alvo, foco = true) {
     const l = st.lotes.find((x) => x.id === alvo.lote);
     if (!l) return fecharFicha();
     ficha.innerHTML = fichaLote(l);
+  } else if (alvo.doacao) {
+    const d = (st.doacoes || []).find((x) => x.ref === alvo.doacao);
+    if (!d) return fecharFicha();
+    ficha.innerHTML = fichaDoacao(d);
   } else if (alvo.ref) {
     const p = st.pedidos.find((x) => x.ref === alvo.ref);
     if (!p) return fecharFicha();
@@ -1370,6 +1392,106 @@ function fichaCliente(c) {
   </div>`;
 }
 
+
+/* ---------- itens do templo (doações da página /itens) ---------- */
+const STATUS_DOACAO = {
+  "aguardando-boleto": ["registrado", "No boleto"], aguardando: ["pagbank", "Aguardando pagamento"], pago: ["registrado", "Pago"],
+  "em análise": ["pagbank", "Em análise"], recusado: ["cancelado", "Recusado"], cancelado: ["cancelado", "Cancelado"],
+};
+const chipDoacao = (d) => { const [cls, rot] = STATUS_DOACAO[d.status] || ["neutro", d.status]; return `<span class="st ${cls}">${esc(rot)}</span>`; };
+const formaDoacao = (d) => (d.forma === "boleto" ? `Boleto ${d.pagamento?.parcelas || 1}x` : d.pagamento?.metodo === "CREDIT_CARD" ? `Cartão${d.pagamento?.parcelas > 1 ? ` ${d.pagamento.parcelas}x` : ""}` : d.pagamento?.metodo === "PIX" ? "Pix (PagBank)" : "PagBank");
+const textoDoacao = (d) => (d.itens || []).map((i) => `${i.qtd}× ${i.nome}`).join(", ");
+function telaItens() {
+  const lista = [...(st.doacoes || [])].sort((a, b) => b.criadoEm - a.criadoEm);
+  const firmes = lista.filter(doacaoFirme), aguardando = lista.filter((d) => d.status === "aguardando");
+  const arrecadado = firmes.reduce((s, d) => s + (d.total || 0), 0), pago = firmes.filter((d) => d.status === "pago").reduce((s, d) => s + (d.total || 0), 0);
+  const unidades = firmes.reduce((s, d) => s + (d.unidades || 0), 0);
+  const doadores = new Set(firmes.map((d) => norm(d.cliente?.nome || ""))).size;
+  const porItem = {}; for (const d of lista) if (contaDoacao(d)) for (const i of d.itens || []) porItem[i.id] = (porItem[i.id] || 0) + i.qtd;
+  const abertos = ITENS.filter(itemAberto);
+  const meta = abertos.reduce((s, it) => s + it.preco * it.precisa, 0);
+  const kpi = (ic, rot, num, sub) => `<div class="kpi"><span class="rot"><i>${icone(ic)}</i>${rot}</span><b class="num">${num}</b><span class="sub">${sub}</span></div>`;
+  const t = norm($("[data-busca]").value.trim());
+  const vis = lista.filter((d) => !t || norm(`${d.cliente?.nome} ${d.ref} ${d.cliente?.email || ""} ${textoDoacao(d)}`).includes(t));
+  return `
+  <div class="kpis">
+    ${kpi("presente", "Arrecadado", brl(arrecadado), meta ? `${Math.round((arrecadado / meta) * 100)}% da lista · ${brl(pago)} já pago` : `${brl(pago)} já pago`)}
+    ${kpi("relogio", "Aguardando pagamento", aguardando.length, aguardando.length ? `${brl(aguardando.reduce((s, d) => s + (d.total || 0), 0))} no PagBank` : "nenhum")}
+    ${kpi("caixa", "Unidades doadas", unidades, `${plural(abertos.filter((it) => (porItem[it.id] || 0) >= it.precisa).length, "item completo", "itens completos")}`)}
+    ${kpi("pessoas", "Doadores", doadores, plural(firmes.length, "doação", "doações"))}
+  </div>
+  <div class="grade" style="margin-top:14px">
+    <section class="caixa larga"><h3>${icone("presente")} Doações <small><button type="button" class="link-mini" data-exportar-itens>${icone("baixar")} Exportar planilha</button></small></h3>
+      <div class="tabela doacoes-tab" style="box-shadow:none">
+        <div class="tab-cab"><span>Doador</span><span>Itens</span><span>Pagamento</span><span class="dir">Valor</span><span>Status</span></div>
+        ${vis.length ? vis.map((d) => `<button type="button" class="tab-lin${["cancelado", "recusado"].includes(d.status) ? " cancelado" : ""}" data-abrir-doacao="${esc(d.ref)}">
+          <span class="quem"><span class="avatar">${iniciais(d.cliente?.nome)}</span><span><b>${esc(d.cliente?.nome)}</b><small>${dataCurta(d.criadoEm)}</small></span></span>
+          <span class="peq">${esc(textoDoacao(d))}</span>
+          <span class="peq so-pc">${esc(formaDoacao(d))}</span>
+          <span class="dir valor">${brl(d.total || 0)}</span>
+          <span class="chips">${chipDoacao(d)}</span>
+        </button>`).join("") : `<div class="vazio">${lista.length ? "Nenhuma doação com essa busca." : "Nenhuma doação ainda. Quando alguém doar pela página de itens, aparece aqui."}</div>`}
+      </div>
+    </section>
+    <section class="caixa estreita"><h3>Progresso por item</h3>
+      ${abertos.length ? `<div class="prog-itens">${CATEGORIAS_ITENS.map((c) => {
+        const its = abertos.filter((it) => it.categoria === c.id);
+        return its.length ? `<div class="prog-cat">${esc(c.nome)}</div>` + its.map((it) => { const n = Math.min(porItem[it.id] || 0, it.precisa); return `<div class="prog-it"><img src="${esc(it.foto)}" alt=""><span><b>${esc(it.nome)}</b><span class="trilho"><i style="width:${(n / it.precisa) * 100}%"></i></span><small>${n} de ${it.precisa} · ${brl(it.preco)} cada</small></span></div>`; }).join("") : "";
+      }).join("")}</div>` : `<div class="vazio-mini">Os itens ainda estão sem valor e quantidade. Preencha em <b>catalogo.js</b> para abrir as doações.</div>`}
+    </section>
+  </div>`;
+}
+function fichaDoacao(d) {
+  const c = d.cliente || {}, cel = String(c.celular || "").replace(/\D/g, ""), ativa = !["cancelado", "recusado"].includes(d.status);
+  const parcelas = d.forma === "boleto" ? (d.pagamento?.valores?.length ? d.pagamento.valores : [d.total]) : [];
+  const b = (acao, rot, cls) => `<button class="btn mini ${cls}" type="button" data-doacao-acao="${acao}" data-ref="${esc(d.ref)}">${rot}</button>`;
+  const acoes = d.status === "cancelado" ? b("reativar", "Reativar doação", "btn-linha") : ["pago", "em análise"].includes(d.status) ? `<small style="color:var(--suave)">Pagamento confirmado pelo PagBank. Para desfazer, faça o estorno no PagBank.</small>` : b("cancelar", "Cancelar doação", "btn-perigo");
+  return `
+  <div class="ficha-cab"><span class="avatar g">${iniciais(c.nome)}</span>
+    <div style="flex:1;min-width:0"><h2 id="ficha-titulo">${esc(c.nome)}</h2><small>${esc(d.ref)} · ${dataHora(d.criadoEm)}</small>${chipDoacao(d)}</div>
+    <button class="fechar" type="button" data-fechar-ficha aria-label="Fechar">×</button></div>
+  <div class="ficha-corpo">
+    <div class="ficha-acoes">${acoes}</div>
+    ${d.alerta ? `<div class="obs-f" style="background:var(--err-soft);color:var(--err)"><b>Atenção:</b> ${esc(d.alerta)}</div>` : ""}
+    ${d.status === "cancelado" && d.cancelamento ? `<div class="obs-f" style="background:var(--err-soft);color:var(--err)"><b>Cancelada por ${esc(d.cancelamento.por)}</b> em ${dataHora(d.cancelamento.em)}${d.cancelamento.motivo ? ` · ${esc(d.cancelamento.motivo)}` : ""}</div>` : ""}
+    <section class="bloco-f"><h4>Doador</h4>
+      <dl class="dl"><dt>Nome</dt><dd>${esc(c.nome)}</dd>
+        ${c.nomeConfirmado ? `<dt>Confirmou como</dt><dd>${esc(c.nomeConfirmado)}</dd>` : ""}
+        ${d.forma === "boleto" ? `<dt>Tipo</dt><dd>Sócio do Núcleo</dd>` : ""}
+        ${cel ? `<dt>Celular</dt><dd>${esc(celularTexto(cel))}</dd>` : ""}
+        ${c.email ? `<dt>E-mail</dt><dd>${esc(c.email)}</dd>` : ""}
+        ${c.cpf ? `<dt>CPF</dt><dd>${esc(String(c.cpf).replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, "$1.$2.$3-$4"))}</dd>` : ""}</dl>
+      ${cel || c.email ? `<div class="contatos">${cel ? `<a class="zap" href="https://wa.me/55${cel}" target="_blank" rel="noopener">${icone("whats")}WhatsApp</a>` : ""}${c.email ? `<a href="mailto:${esc(c.email)}">${icone("email")}E-mail</a>` : ""}</div>` : ""}
+    </section>
+    <section class="bloco-f"><h4>Itens doados</h4>
+      <div class="itens-f">${(d.itens || []).map((i) => `<div><span>${i.qtd}× ${esc(i.nome)}</span><b>${brl((i.unitario || 0) * i.qtd)}</b></div>`).join("")}
+        <div class="tot"><span>Total</span><b>${brl(d.total || 0)}</b></div></div>
+    </section>
+    <section class="bloco-f"><h4>Pagamento</h4>
+      <dl class="dl"><dt>Forma</dt><dd>${esc(formaDoacao(d))}</dd>${d.pagamento?.pagoEm ? `<dt>Pago em</dt><dd>${dataHora(Date.parse(d.pagamento.pagoEm))}</dd>` : ""}</dl>
+      ${parcelas.length && ativa ? `<div class="parcelas-f">${parcelas.map((v, i) => `<div><span>${parcelas.length > 1 ? `${i + 1}ª parcela · ` : ""}boleto de ${mesParcela(d.criadoEm, i).rot}</span><b>${brl(v)}</b></div>`).join("")}</div>` : ""}
+    </section>
+    <section class="bloco-f"><h4>Linha do tempo</h4><ul class="tempo">${[...(d.historico || [])].reverse().map((h) => `<li><b>${esc((STATUS_DOACAO[h.status] || ["", h.status])[1])}</b><small>${dataHora(h.em)}</small></li>`).join("")}</ul></section>
+  </div>`;
+}
+$("[data-secao]").addEventListener("click", (e) => {
+  const a = e.target.closest("[data-abrir-doacao]");
+  if (a) return abrirFicha({ doacao: a.dataset.abrirDoacao });
+  const x = e.target.closest("[data-exportar-itens]");
+  if (x) return exportar("itens", x);
+});
+ficha.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-doacao-acao]");
+  if (!b) return;
+  const ref = b.dataset.ref;
+  if (b.dataset.doacaoAcao === "reativar") return comNome((por) => acaoGestao({ acao: "doacao-reativar", ref, por }, "Doação reativada.").then(() => abrirFicha({ doacao: ref }, false)).catch(() => {}));
+  comNome((por) => abrirForm({
+    titulo: "Cancelar doação", sub: "A doação sai das somas e as unidades voltam a faltar no catálogo.",
+    campos: [{ k: "motivo", rot: "Motivo (opcional)", tipo: "area", largo: true }], valores: {}, botao: "Cancelar doação",
+    salvar: async (v) => { await acaoGestao({ acao: "doacao-cancelar", ref, por, motivo: v.motivo }, "Doação cancelada."); abrirFicha({ doacao: ref }, false); },
+  }));
+});
+
 /* ---------- produção: lotes de fabricação ---------- */
 const ETAPAS = [["aberto", "Aberto", "Montando o lote"], ["producao", "Em produção", "Enviado para fabricar"], ["pronto", "Pronto", "Recebido do fornecedor"], ["entregue", "Entregue", "Distribuído aos compradores"]];
 const ETAPA = Object.fromEntries(ETAPAS.map(([k, r, d], i) => [k, { i, r, d }]));
@@ -1377,7 +1499,7 @@ const PROXIMA = { aberto: ["producao", "Enviar para produção"], producao: ["pr
 const gapi = (corpo) => api({ senha: st.senha, ...corpo });
 async function recarregar() {
   const d = await gapi({ acao: "listar" });
-  st.pedidos = d.pedidos; st.lotes = d.lotes || []; st.cadastrados = d.cadastrados || st.cadastrados;
+  st.pedidos = d.pedidos; st.lotes = d.lotes || []; st.doacoes = d.doacoes || []; st.cadastrados = d.cadastrados || st.cadastrados;
   desenhar();
 }
 const meuNome = () => guardado.ler("eb-painel-nome");
