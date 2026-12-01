@@ -841,7 +841,7 @@ button.kpi:hover{transform:translateY(-1px);box-shadow:0 1px 2px rgba(69,27,10,.
 <script type="module">
 import { PRODUTO, PAGAMENTO, RETIRADA, parcelasDe, modeloDe, precoDoModelo } from "./produto.js";
 import { calcularFrete } from "./correios.js";
-import { ITENS, CATEGORIAS as CATEGORIAS_ITENS, itemAberto, doacaoFirme, contaDoacao } from "./catalogo.js";
+import { ITENS, itemAberto, doacaoFirme, contaDoacao } from "./catalogo.js";
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -1434,10 +1434,7 @@ function telaItens() {
       </div>
     </section>
     <section class="caixa estreita"><h3>Progresso por item</h3>
-      ${abertos.length ? `<div class="prog-itens">${CATEGORIAS_ITENS.map((c) => {
-        const its = abertos.filter((it) => it.categoria === c.id);
-        return its.length ? `<div class="prog-cat">${esc(c.nome)}</div>` + its.map((it) => { const n = Math.min(porItem[it.id] || 0, it.precisa); return `<div class="prog-it"><img src="${esc(it.foto)}" alt=""><span><b>${esc(it.nome)}</b><span class="trilho"><i style="width:${(n / it.precisa) * 100}%"></i></span><small>${n} de ${it.precisa} · ${brl(it.preco)} cada</small></span></div>`; }).join("") : "";
-      }).join("")}</div>` : `<div class="vazio-mini">Os itens ainda estão sem valor e quantidade. Preencha em <b>catalogo.js</b> para abrir as doações.</div>`}
+      ${abertos.length ? `<div class="prog-itens">${abertos.map((it) => { const n = Math.min(porItem[it.id] || 0, it.precisa); return `<div class="prog-it"><img src="${esc(it.foto)}" alt=""><span><b>${esc(it.nome)}</b><span class="trilho"><i style="width:${(n / it.precisa) * 100}%"></i></span><small>${n} de ${it.precisa} · ${brl(it.preco)} cada${it.local ? ` · ${esc(it.local)}` : ""}</small></span></div>`; }).join("")}</div>` : `<div class="vazio-mini">Os itens ainda estão sem valor e quantidade. Preencha em <b>catalogo.js</b> para abrir as doações.</div>`}
     </section>
   </div>`;
 }

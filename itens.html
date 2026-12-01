@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Itens para o novo templo · Núcleo Estrela Bonita</title>
+<title>Ajude a equipar nossos espaços · Núcleo Estrela Bonita</title>
 <meta name="description" content="Ajude a equipar o novo templo do Núcleo Estrela Bonita: escolha um item da lista e doe com Pix, cartão parcelado ou boleto para sócios.">
 <meta name="theme-color" content="#451b0a">
 <meta property="og:type" content="website">
@@ -664,58 +664,89 @@ body.travado .barra.ver{transform:translateY(calc(100% + 40px));opacity:0;pointe
 @keyframes item-novo{0%{box-shadow:0 0 0 3px var(--ouro),var(--sh);transform:translateY(-4px)}100%{box-shadow:var(--sh)}}
 
 /* =====================================================================
-   Página de itens para o templo (catálogo de doação)
+   Página de itens (doação): vinho e dourado, como os modelos
    ===================================================================== */
-.ico-fill{fill:currentColor;stroke:none}
-.it-heroi{position:relative;overflow:hidden;padding:56px 0 96px;background:
-  radial-gradient(900px 520px at 85% 20%,rgba(244,180,30,.16),rgba(244,180,30,0) 70%),
-  radial-gradient(700px 480px at 0% 100%,rgba(219,153,45,.10),rgba(219,153,45,0) 70%),var(--creme)}
-.it-heroi::after{content:"";position:absolute;left:-4%;right:-4%;bottom:-8px;height:200px;background:var(--traco) center bottom/auto 100% repeat-x;opacity:.08;pointer-events:none}
-.it-heroi-grade{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center}
-.it-heroi h1{font-size:clamp(40px,5vw,72px);font-weight:500;letter-spacing:-.03em;line-height:1.02;margin:22px 0 24px;color:var(--tinta)}
-.it-heroi h1 em{font-style:italic;font-weight:400;color:var(--mostarda-2)}
-.it-heroi .lead{font-size:18px;line-height:1.7;color:var(--suave);max-width:540px;margin:0 0 30px}
-.it-heroi .heroi-acoes{display:flex;flex-wrap:wrap;gap:12px;margin:0;position:static;order:0;max-width:none;justify-content:flex-start;animation:none}
-@media (max-width:560px){.it-heroi .heroi-acoes .btn{flex:1 1 auto;padding:16px 18px;font-size:15px}}
-.it-meta{display:flex;flex-wrap:wrap;gap:12px;margin:34px 0 0}
-.it-meta>div{display:grid;gap:2px;padding:14px 18px;border-radius:18px;background:rgba(255,255,255,.72);box-shadow:inset 0 0 0 1px var(--linho);min-width:130px}
-.it-meta>div>b{font:700 22px/1.1 var(--sans);letter-spacing:-.01em;color:var(--cafe);font-variant-numeric:tabular-nums}
-.it-meta>div>span{font-size:12.5px;color:var(--suave);font-weight:500}
-.it-meta .barra-geral{height:8px;border-radius:99px;background:#efe4d3;overflow:hidden;margin-top:6px}
-.it-meta .barra-geral i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--mostarda-2),var(--ouro))}
-/* mosaico de itens no topo */
-.it-mosaico{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:520px;margin-left:auto;width:100%}
-.it-mosaico figure{margin:0;aspect-ratio:1/1;border-radius:26px;background:#fff;box-shadow:0 1px 2px rgba(69,27,10,.05),0 26px 50px -30px rgba(69,27,10,.5);border:1px solid var(--linho);display:grid;place-items:center;overflow:hidden;animation:flutua 9s ease-in-out infinite}
-.it-mosaico img{width:84%;height:84%;object-fit:contain}
-.it-mosaico .m2{animation-delay:-2.2s}.it-mosaico .m3{animation-delay:-4.4s}.it-mosaico .m4{animation-delay:-6.6s}
-.it-mosaico .selo-coracao{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;width:86px;height:86px;border-radius:50%;background:var(--cafe);color:var(--ouro);display:grid;place-items:center;box-shadow:0 0 0 8px var(--creme),0 18px 40px -14px rgba(42,28,18,.7)}
-.it-mosaico .selo-coracao .ico{width:36px;height:36px}
-@keyframes flutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-@media (prefers-reduced-motion:reduce){.it-mosaico figure{animation:none}}
+:root{--vinho:#6b0f1c;--vinho-2:#8c1a2b;--vinho-escuro:#4a0a14;--dourado:#c8932e;--dourado-2:#d9a441}
+.btn-cafe{background:var(--vinho);box-shadow:0 14px 28px -14px rgba(74,10,20,.85)}
+.btn-cafe:hover{background:var(--vinho-2)}
+.btn-sacola{background:var(--vinho)}
+.btn-sacola:hover{background:var(--vinho-2)}
+.olho-duplo{gap:14px;color:var(--vinho-escuro);letter-spacing:.32em}
+.olho-duplo::before,.olho-duplo::after{content:"";width:44px;height:1.5px;background:var(--dourado);opacity:.9}
+.secao-cab .olho-duplo::after{display:block}
+/* capa */
+.it-capa{position:relative;overflow:hidden;min-height:clamp(560px,46vw,700px);display:flex;align-items:center;padding:40px 0 120px;background:linear-gradient(90deg,#fdf3e3 0,#fcefdc 40%,#f9e6cc 100%)}
+.capa-foto{position:absolute;top:0;right:0;bottom:0;width:66%;background:url("fotos/itens-capa.webp") 30% 50%/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 26%);mask-image:linear-gradient(90deg,transparent 0,#000 26%)}
+.capa-folhas{position:absolute;left:-30px;top:-18px;width:min(330px,34vw);opacity:.95;pointer-events:none;z-index:1}
+.capa-grade{position:relative;z-index:2;width:100%}
+.capa-texto{max-width:560px}
+.it-capa h1{font-size:clamp(42px,5vw,76px);font-weight:600;letter-spacing:-.025em;line-height:1.02;margin:20px 0 26px;color:var(--vinho-escuro)}
+.destaque-capa{position:relative;display:inline-block;color:var(--dourado)}
+.destaque-capa em{font-style:italic;font-weight:500}
+.destaque-capa svg{position:absolute;left:8%;right:4%;bottom:-16px;width:88%;height:18px;color:var(--vinho-escuro);opacity:.85}
+.it-capa .lead{font-size:clamp(17px,1.4vw,21px);line-height:1.55;color:#3c1d14;max-width:470px;margin:0 0 32px}
+.it-capa .lead b{color:var(--vinho-escuro)}
+.it-capa .heroi-acoes{display:flex;flex-wrap:wrap;gap:14px;margin:0;position:static;order:0;max-width:none;justify-content:flex-start;animation:none}
+.it-capa .heroi-acoes .btn{padding:18px 32px;font-size:16px}
+.it-capa .btn-linha{background:rgba(255,250,242,.7);box-shadow:inset 0 0 0 1.5px #c7a77e;color:var(--vinho-escuro)}
+.capa-onda{position:absolute;left:0;right:0;bottom:-2px;width:100%;height:90px;z-index:2}
 @media (max-width:960px){
-  .it-heroi{padding:34px 0 64px}
-  .it-heroi-grade{grid-template-columns:1fr;gap:40px}
-  .it-mosaico{max-width:440px;margin:0 auto}
+  .it-capa{display:block;min-height:0;padding:30px 0 0;background:#fcf0de}
+  .capa-foto{position:relative;width:100%;height:clamp(260px,62vw,420px);margin-top:26px;background-position:40% 60%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%);mask-image:linear-gradient(180deg,transparent 0,#000 22%)}
+  .capa-texto{max-width:none}
+  .capa-folhas{width:200px;left:auto;right:-40px;top:-24px;transform:scaleX(-1);opacity:.75}
+  .it-capa .heroi-acoes .btn{flex:1 1 auto;padding:16px 18px;font-size:15px}
+  .capa-onda{height:56px}
+  .it-capa{display:flex;flex-direction:column}
+  .capa-grade{order:1}.capa-foto{order:2}
 }
-@media (max-width:560px){
-  .it-heroi .lead{font-size:16px}
-  .it-meta>div{flex:1 1 calc(50% - 12px);min-width:0;padding:12px 14px}
-  .it-meta>div>b{font-size:19px}
-  .it-mosaico{gap:10px}
-  .it-mosaico figure{border-radius:20px}
-  .it-mosaico .selo-coracao{width:64px;height:64px}
-  .it-mosaico .selo-coracao .ico{width:28px;height:28px}
+/* os itens: três passos */
+.it-passos{position:relative;overflow:hidden;padding:96px 0 0;background:radial-gradient(900px 420px at 50% 0%,#fff8ee,rgba(255,248,238,0) 70%),linear-gradient(180deg,#fcf1e2,#fbf2e6)}
+.passos-folhas{position:absolute;left:-40px;top:-20px;width:min(380px,30vw);pointer-events:none}
+.it-passos .secao-cab{margin-bottom:46px}
+.it-passos .secao-cab h2{color:var(--vinho-escuro);font-weight:600}
+.it-passos .secao-cab h2 em{color:var(--dourado);font-weight:500}
+.it-passos .secao-cab p{color:#3c1d14}
+.passos3{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;max-width:1160px;margin:0 auto}
+.passos-linha{position:absolute;left:-6%;right:-6%;top:46%;width:112%;height:70px;z-index:0;opacity:.9}
+.passo3{position:relative;z-index:1;display:flex;align-items:center;gap:18px;padding:34px 26px 30px 30px;border-radius:30px;background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,250,243,.86));border:1px solid #efdcc0;box-shadow:0 1px 0 #fff inset,0 24px 46px -30px rgba(122,70,20,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.p-n{position:absolute;left:26px;top:-24px;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#a32437,#6b0f1c 70%);color:#fff;font:600 24px/1 var(--serif);box-shadow:0 0 0 4px #fdf3e6,0 10px 20px -8px rgba(74,10,20,.7)}
+.p-ico{flex:none;width:58px;height:58px;color:var(--dourado)}
+.p-ico svg{width:100%;height:100%}
+.p-div{flex:none;width:1.5px;align-self:stretch;margin:4px 0;background:linear-gradient(180deg,transparent,var(--dourado-2),transparent)}
+.passo3 b{display:block;font:600 23px/1.15 var(--serif);color:var(--vinho-escuro);margin:0 0 6px;letter-spacing:-.01em}
+.passo3 p{margin:0;font-size:15.5px;line-height:1.5;color:#3c1d14}
+.passos-base{display:block;width:100%;height:auto;margin-top:24px;mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 24%,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 24%,#000 80%,transparent 100%)}
+@media (max-width:960px){
+  .it-passos{padding-top:70px}
+  .passos3{grid-template-columns:1fr;gap:36px;max-width:520px}
+  .passos-linha{display:none}
+  .passos-folhas{width:200px}
+  .passos-base{margin-top:30px;min-height:120px;object-fit:cover;object-position:50% 100%}
 }
-
-/* como funciona */
-.it-como{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 54px}
-.it-como div{display:flex;gap:14px;align-items:flex-start;padding:20px 22px;border-radius:22px;background:#fff;border:1px solid var(--linho)}
-.it-como .n{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--mostarda-4);color:var(--madeira);font:700 15px var(--sans)}
-.it-como b{display:block;font:600 17px/1.25 var(--serif);color:var(--cafe);margin:2px 0 4px}
-.it-como p{margin:0;font-size:14px;line-height:1.55;color:var(--suave)}
-@media (max-width:860px){.it-como{grid-template-columns:1fr;gap:10px}.it-como div{padding:16px 18px}}
-
+@media (max-width:560px){.passo3{padding:30px 20px 22px;gap:14px}.p-ico{width:44px;height:44px}.passo3 b{font-size:20px}.passo3 p{font-size:14.5px}}
+/* faixa de progresso da lista */
+.faixa-meta{display:grid;grid-template-columns:auto 1fr auto;gap:12px 28px;align-items:center;margin:0 0 26px;padding:20px 26px;border-radius:24px;background:#fff;border:1px solid var(--linho);box-shadow:0 18px 40px -32px rgba(74,10,20,.5)}
+.faixa-meta .fm-num b{display:block;font:700 24px/1.1 var(--sans);color:var(--vinho-escuro);font-variant-numeric:tabular-nums}
+.faixa-meta .fm-num span{font-size:13px;color:var(--suave)}
+.faixa-meta .fm-barra{display:grid;gap:7px}
+.faixa-meta .fm-barra small{font-size:12.5px;color:var(--suave);font-weight:600}
+.faixa-meta .trilho{height:10px;border-radius:99px;background:#f1e6d6;overflow:hidden}
+.faixa-meta .trilho i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--dourado),var(--dourado-2),#f0c35c)}
+.faixa-meta .fm-dir{text-align:right}
+@media (max-width:700px){.faixa-meta{grid-template-columns:1fr 1fr;padding:16px 18px}.faixa-meta .fm-barra{grid-column:1/-1;order:3}.faixa-meta .fm-num b{font-size:19px}}
+.catalogo .aviso-definir{margin-top:0}
 /* filtros */
+.filtros-linha{display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap}
+.contagem-itens{margin-right:auto;font:600 15px var(--sans);color:var(--vinho-escuro)}
+.ordem{display:inline-flex;align-items:center;gap:8px;font:600 13px var(--sans);color:var(--cafe-2)}
+.ordem select{height:40px;border:0;border-radius:999px;padding:0 34px 0 14px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%236b0f1c' stroke-width='2'/%3E%3C/svg%3E") right 12px center/14px no-repeat;-webkit-appearance:none;appearance:none;box-shadow:inset 0 0 0 1.5px var(--linho);font:600 13.5px var(--sans);color:var(--vinho-escuro);cursor:pointer}
+.ci-local{display:inline-flex;align-items:center;gap:5px;font:600 11px/1.3 var(--sans);letter-spacing:.04em;color:var(--vinho-2)}
+.ci-local .ico{flex:none;width:13px;height:13px}
+.ci-medida{margin-top:-6px;font-size:12.5px;color:var(--suave)}
+.ci-prog .trilho i{background:linear-gradient(90deg,var(--dourado),var(--dourado-2))}
+@media (max-width:700px){.filtros-linha{gap:8px 14px}.contagem-itens{flex-basis:100%}}
+
 .catalogo{padding:90px 0 110px;background:var(--creme)}
 .filtros{position:sticky;top:var(--topo-h,72px);z-index:20;margin:0 -20px 30px;padding:12px 20px;background:rgba(252,244,234,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid transparent;transition:border-color .2s}
 .filtros.colado{border-bottom-color:var(--linho)}
@@ -852,7 +883,7 @@ body.travado .barra.ver{transform:translateY(calc(100% + 40px));opacity:0;pointe
       <span class="marca-nome" data-nucleo></span>
     </a>
     <nav class="menu" aria-label="Seções">
-      <a href="#catalogo">Os itens</a>
+      <a href="#itens">Os itens</a>
       <a href="#palavras">Palavras</a>
       <a href="#video">Vídeo</a>
       <a href="#templo">O templo</a>
@@ -866,40 +897,56 @@ body.travado .barra.ver{transform:translateY(calc(100% + 40px));opacity:0;pointe
 
 <main>
 <!-- ================= capa ================= -->
-<section class="it-heroi">
-  <div class="wrap it-heroi-grade">
-    <div>
-      <span class="olho">Lista do templo</span>
-      <h1>Ajude a equipar o <em>novo templo</em></h1>
-      <p class="lead">Escolha um item de que o templo precisa e doe o valor dele com Pix, cartão parcelado ou, para os sócios, no boleto. Cada peça deixa a nossa casa mais perto da inauguração.</p>
+<section class="it-capa">
+  <img class="capa-folhas" src="fotos/itens-folhas.webp" alt="" aria-hidden="true">
+  <div class="capa-foto" role="img" aria-label="O novo templo com uma porta de madeira, um chuveiro e uma torneira em primeiro plano"></div>
+  <div class="wrap capa-grade">
+    <div class="capa-texto">
+      <span class="olho olho-duplo">Lista do templo</span>
+      <h1>Ajude a equipar <span class="destaque-capa"><em>nossos espaços</em><svg viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 C 90 6 250 4 396 10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M150 21 C 200 17 250 17 300 19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></h1>
+      <p class="lead">Escolha um item e contribua com a estrutura do <b>Templo, do Berçário e do Quartinho do Vegetal</b>.</p>
       <div class="heroi-acoes">
         <a class="btn btn-cafe" href="#catalogo">Ver os itens <svg class="ico"><use href="#i-seta"/></svg></a>
         <a class="btn btn-linha" href="#templo">Conhecer o templo</a>
       </div>
-      <div class="it-meta" data-meta></div>
     </div>
-    <div class="it-mosaico" data-mosaico aria-hidden="true"></div>
   </div>
+  <svg class="capa-onda" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="seda" x1="0" x2="1"><stop offset="0" stop-color="#5a0b16"/><stop offset=".5" stop-color="#8c1a2b"/><stop offset="1" stop-color="#5f0c18"/></linearGradient></defs>
+    <path d="M0 70 C 240 30 420 110 720 84 C 1000 60 1180 10 1440 40 L1440 120 L0 120 Z" fill="url(#seda)"/>
+    <path d="M0 70 C 240 30 420 110 720 84 C 1000 60 1180 10 1440 40" fill="none" stroke="#d9a441" stroke-width="2.5" opacity=".9"/>
+  </svg>
+</section>
+
+<!-- ================= os itens ================= -->
+<section class="it-passos" id="itens">
+  <img class="passos-folhas" src="fotos/itens-folhas.webp" alt="" aria-hidden="true">
+  <div class="wrap">
+    <div class="secao-cab aparece">
+      <span class="olho olho-duplo">Os itens</span>
+      <h2>O que o templo <em>precisa</em></h2>
+      <p>Você doa o valor do item e o núcleo faz a compra. A barra mostra quanto de cada um já foi doado.</p>
+    </div>
+    <div class="passos3 aparece">
+      <svg class="passos-linha" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 110 C 120 60 220 70 330 66 C 520 60 560 80 640 66 C 760 46 820 80 960 64 C 1060 54 1140 40 1230 30" fill="none" stroke="#d9a441" stroke-width="5" stroke-linecap="round"/></svg>
+      <div class="passo3"><span class="p-n">1</span><span class="p-ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 8h6l5 22h22l4-15H13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="38" r="3" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="34" cy="38" r="3" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></span><span class="p-div"></span><div><b>Escolha os itens</b><p>Junte quantos quiser na sua lista, em um pedido só.</p></div></div>
+      <div class="passo3"><span class="p-n">2</span><span class="p-ico"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="11" width="38" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M5 19h38M11 29h8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span><span class="p-div"></span><div><b>Doe como preferir</b><p data-como-pagar></p></div></div>
+      <div class="passo3"><span class="p-n">3</span><span class="p-ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 22s-9-5.6-9-11.4A5 5 0 0 1 24 8a5 5 0 0 1 9 2.6C33 16.4 24 22 24 22z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M4 34l6-5c2-1.6 4-2 6-2h9a3 3 0 0 1 0 6h-7M25 33l10-6a3 3 0 0 1 4 4l-11 9c-1.4 1-3 1.6-4.6 1.6H12l-4 3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="p-div"></span><div><b>O núcleo compra</b><p>Com a doação confirmada, o item entra na conta e a barra avança.</p></div></div>
+    </div>
+  </div>
+  <img class="passos-base" src="fotos/itens-base.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
 </section>
 
 <!-- ================= catálogo ================= -->
 <section class="catalogo" id="catalogo">
   <div class="wrap">
-    <div class="secao-cab aparece">
-      <span class="olho">Os itens</span>
-      <h2>O que o templo <em>precisa</em></h2>
-      <p>Você doa o valor do item e o núcleo faz a compra. A barra mostra quanto de cada um já foi doado.</p>
-    </div>
-    <div class="it-como aparece">
-      <div><span class="n">1</span><span><b>Escolha os itens</b><p>Junte quantos quiser na sua lista, em um pedido só.</p></span></div>
-      <div><span class="n">2</span><span><b>Doe como preferir</b><p data-como-pagar></p></span></div>
-      <div><span class="n">3</span><span><b>O núcleo compra</b><p>Com a doação confirmada, o item entra na conta e a barra avança.</p></span></div>
-    </div>
     <div class="aviso-definir" data-aviso-definir hidden><svg class="ico"><use href="#i-info"/></svg><span>Os valores e as quantidades dos itens estão sendo definidos. Em breve você poderá doar por aqui.</span></div>
+    <div class="faixa-meta" data-meta></div>
     <div class="filtros" data-filtros>
       <div class="filtros-linha">
-        <div class="chips" role="group" aria-label="Categorias" data-chips></div>
+        <span class="contagem-itens" data-contagem></span>
         <label class="so-falta"><input type="checkbox" data-so-falta> Só o que ainda falta</label>
+        <label class="ordem"><span>Ordem</span><select data-ordem aria-label="Ordem dos itens"><option value="lista">Da lista</option><option value="menor">Menor valor</option><option value="maior">Maior valor</option><option value="falta">Mais falta</option></select></label>
       </div>
     </div>
     <div class="grade-itens" data-grade aria-live="polite"></div>
@@ -969,11 +1016,11 @@ body.travado .barra.ver{transform:translateY(calc(100% + 40px));opacity:0;pointe
     <div class="rodape-grade">
       <div>
         <a class="marca-nome" href="/" data-nucleo></a>
-        <p>Itens para o novo templo do <span data-nucleo></span>: doe o que a nossa casa precisa.</p>
+        <p>Itens para o Templo, o Berçário e o Quartinho do Vegetal do <span data-nucleo></span>.</p>
       </div>
       <div>
         <h4>Navegue</h4>
-        <nav aria-label="Rodapé"><a href="#catalogo">Os itens</a><a href="#palavras">Palavras</a><a href="#video">Vídeo</a><a href="#templo">O templo</a><a href="/">A camiseta</a></nav>
+        <nav aria-label="Rodapé"><a href="#itens">Os itens</a><a href="#palavras">Palavras</a><a href="#video">Vídeo</a><a href="#templo">O templo</a><a href="/">A camiseta</a></nav>
       </div>
       <div class="vendedor">
         <h4>Doações</h4>
@@ -1092,7 +1139,7 @@ body.travado .barra.ver{transform:translateY(calc(100% + 40px));opacity:0;pointe
 
 <script type="module">
 import { LOJA, EVENTO, TEXTOS, VIDEO, PRODUTO, PAGAMENTO, parcelasDe } from "./produto.js";
-import { CATALOGO, CATEGORIAS, ITENS, itemDe, itemAberto } from "./catalogo.js";
+import { CATALOGO, ITENS, itemDe, itemAberto } from "./catalogo.js";
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -1108,10 +1155,9 @@ const guardado = {
 };
 const CARTAO = CATALOGO.pagamento.cartao, BOLETO = CATALOGO.pagamento.boleto;
 const PAGBANK = !!PAGAMENTO.pagbank?.ativo;
-const nomeCat = (id) => CATEGORIAS.find((c) => c.id === id)?.nome || "";
 
 const st = {
-  vendidos: {}, cat: "todos", soFalta: false,
+  vendidos: {}, soFalta: false, ordem: "lista",
   lista: guardado.ler("eb-doacao", []).filter((x) => x && itemAberto(itemDe(x.id)) && Number.isInteger(x.qtd) && x.qtd > 0),
   forma: PAGBANK ? "pagbank" : BOLETO ? "boleto" : "", parcelas: 1,
   cadastro: (() => { const c = guardado.ler("eb-cadastro", null); return c && typeof c.id === "string" && typeof c.nome === "string" ? c : null; })(),
@@ -1167,9 +1213,6 @@ function preencherTextos() {
   if (LOJA.email) contatos.push(`<a href="mailto:${esc(LOJA.email)}">${esc(LOJA.email)}</a>`);
   if (LOJA.instagram) contatos.push(`<a href="https://instagram.com/${esc(LOJA.instagram)}" target="_blank" rel="noopener">@${esc(LOJA.instagram)}</a>`);
   $("[data-contatos]").innerHTML = contatos.join("");
-  // mosaico do topo: quatro itens com foto
-  const vitrine = ["porta-dupla-madeira", "pia-inox-copa", "chuveiro", "ladrilho"].map(itemDe).filter(Boolean);
-  $("[data-mosaico]").innerHTML = vitrine.map((it, i) => `<figure class="m${i + 1}"><img src="${esc(it.foto)}" alt="" decoding="async"></figure>`).join("") + `<span class="selo-coracao">${icone("presente")}</span>`;
 }
 function alinharFalas() {
   const falas = $$(".palavra");
@@ -1225,19 +1268,14 @@ function pintarMeta() {
   const abertos = ITENS.filter(itemAberto);
   const meta = abertos.reduce((s, it) => s + it.preco * it.precisa, 0);
   const arrecadado = abertos.reduce((s, it) => s + it.preco * Math.min(doados(it), it.precisa), 0);
-  const completos = abertos.filter((it) => !falta(it)).length;
-  $("[data-meta]").innerHTML = abertos.length
-    ? `<div><b>${ITENS.length}</b><span>itens na lista</span></div>
-       <div><b>${brl(arrecadado)}</b><span>doados de ${brl(meta)}</span></div>
-       <div><b>${completos}</b><span>${completos === 1 ? "item completo" : "itens completos"}</span></div>
-       <div style="flex-basis:100%"><span>${meta ? Math.round((arrecadado / meta) * 100) : 0}% da lista doada</span><div class="barra-geral"><i style="width:${meta ? Math.min(100, (arrecadado / meta) * 100) : 0}%"></i></div></div>`
-    : `<div><b>${ITENS.length}</b><span>itens na lista</span></div><div><b>${CATEGORIAS.length}</b><span>categorias</span></div><div><b>${PAGBANK ? `até ${CARTAO.parcelasMax}x` : "boleto"}</b><span>${PAGBANK ? "no cartão" : "para sócios"}</span></div>`;
+  const completos = abertos.filter((it) => !falta(it)).length, pct = meta ? Math.min(100, (arrecadado / meta) * 100) : 0;
+  $("[data-meta]").hidden = !abertos.length;
+  $("[data-meta]").innerHTML = `<div class="fm-num"><b>${brl(arrecadado)}</b><span>doados de ${brl(meta)}</span></div>
+    <div class="fm-barra"><small>${Math.round(pct)}% da lista</small><div class="trilho" role="progressbar" aria-label="Lista doada" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct)}"><i style="width:${pct}%"></i></div></div>
+    <div class="fm-num fm-dir"><b>${completos} de ${abertos.length}</b><span>itens completos</span></div>`;
   $("[data-aviso-definir]").hidden = abertos.length > 0;
 }
-function pintarChips() {
-  const conta = (id) => ITENS.filter((it) => (id === "todos" || it.categoria === id) && (!st.soFalta || falta(it) || !itemAberto(it))).length;
-  $("[data-chips]").innerHTML = [{ id: "todos", nome: "Todos" }, ...CATEGORIAS].map((c) => `<button type="button" class="chip" data-cat="${c.id}" aria-pressed="${st.cat === c.id}">${esc(c.nome)}<em>${conta(c.id)}</em></button>`).join("");
-}
+const ORDENS = { lista: () => 0, menor: (a, b) => a.preco - b.preco, maior: (a, b) => b.preco - a.preco, falta: (a, b) => falta(b) * b.preco - falta(a) * a.preco };
 function cardItem(it) {
   const aberto = itemAberto(it), resta = falta(it), feitos = Math.min(doados(it), it.precisa || 0), noCarrinho = naLista(it.id);
   const completo = aberto && !resta;
@@ -1252,8 +1290,9 @@ function cardItem(it) {
   return `<article class="card-item${completo ? " completo" : ""}" data-card="${it.id}">
     <button type="button" class="ci-foto" data-ampliar="${it.id}" aria-label="Ampliar: ${esc(it.nome)}"><img src="${esc(it.foto)}" alt="${esc(it.nome)}" loading="lazy" decoding="async">${selo}</button>
     <div class="ci-corpo">
-      <span class="ci-cat">${esc(nomeCat(it.categoria))}</span>
+      ${it.local ? `<span class="ci-local">${icone("pin")}${esc(it.local)}</span>` : ""}
       <h3 class="ci-nome">${esc(it.nome)}</h3>
+      ${it.medida ? `<span class="ci-medida">${esc(it.medida)}</span>` : ""}
       <div class="ci-preco">${preco}</div>
       ${prog}
       <div class="ci-acoes">${acoes}</div>
@@ -1261,12 +1300,10 @@ function cardItem(it) {
   </article>`;
 }
 function pintarGrade() {
-  const vale = (it) => (st.cat === "todos" || it.categoria === st.cat) && (!st.soFalta || falta(it) || !itemAberto(it));
-  const grupos = (st.cat === "todos" ? CATEGORIAS : CATEGORIAS.filter((c) => c.id === st.cat))
-    .map((c) => ({ c, itens: ITENS.filter((it) => it.categoria === c.id && vale(it)) })).filter((g) => g.itens.length);
-  $("[data-grade]").innerHTML = grupos.length
-    ? grupos.map((g) => `${st.cat === "todos" ? `<div class="cat-titulo"><h3>${esc(g.c.nome)}</h3><span>${plural(g.itens.length, "item", "itens")}</span></div>` : ""}${g.itens.map(cardItem).join("")}`).join("")
-    : `<div class="sem-itens">Tudo desta categoria já foi doado. Obrigado!</div>`;
+  const lista = ITENS.filter((it) => !st.soFalta || falta(it) || !itemAberto(it))
+    .map((it, i) => ({ it, i })).sort((a, b) => ORDENS[st.ordem](a.it, b.it) || a.i - b.i).map((x) => x.it);
+  $("[data-contagem]").textContent = `${plural(lista.length, "item", "itens")}${st.soFalta ? " ainda faltando" : ""}`;
+  $("[data-grade]").innerHTML = lista.length ? lista.map(cardItem).join("") : `<div class="sem-itens">Tudo já foi doado. Obrigado!</div>`;
   $$("[data-qtd-item]").forEach((el) => {
     const id = el.dataset.qtdItem, it = itemDe(id);
     ligarQtd(el, () => naLista(id)?.qtd || 1, (v) => mudarQtd(id, v), falta(it));
@@ -1280,7 +1317,7 @@ function ligarQtd(el, ler, gravar, max) {
   inp.addEventListener("change", () => gravar(Math.max(1, Math.min(max, Math.round(Number(inp.value) || 1)))));
   pinta();
 }
-function pintarTudo() { pintarMeta(); pintarChips(); pintarGrade(); pintarLista(); }
+function pintarTudo() { pintarMeta(); pintarGrade(); pintarLista(); }
 
 /* ===================== lista de doação ===================== */
 function doar(id) {
@@ -1624,18 +1661,13 @@ carregarVendidos();
 $$("[data-abrir-lista]").forEach((b) => b.addEventListener("click", abrirLista));
 $("[data-barra-abrir]").addEventListener("click", abrirLista);
 $("[data-finalizar]").addEventListener("click", abrirCheckout);
-$("[data-chips]").addEventListener("click", (e) => {
-  const b = e.target.closest("[data-cat]"); if (!b) return;
-  st.cat = b.dataset.cat; pintarChips(); pintarGrade();
-  const topo = $("#catalogo .grade-itens").getBoundingClientRect().top + scrollY - $("#topo").offsetHeight - $("[data-filtros]").offsetHeight - 10;
-  if (scrollY > topo) scrollTo({ top: topo, behavior: "smooth" });
-});
-$("[data-so-falta]").addEventListener("change", (e) => { st.soFalta = e.target.checked; pintarChips(); pintarGrade(); });
+$("[data-so-falta]").addEventListener("change", (e) => { st.soFalta = e.target.checked; pintarGrade(); });
+$("[data-ordem]").addEventListener("change", (e) => { st.ordem = e.target.value; pintarGrade(); });
 $("[data-grade]").addEventListener("click", (e) => {
   const d = e.target.closest("[data-doar]"); if (d) return doar(d.dataset.doar);
   const a = e.target.closest("[data-ampliar]");
   if (a) {
-    const lista = ITENS.filter((it) => st.cat === "todos" || it.categoria === st.cat);
+    const lista = ITENS;
     abrirGaleria(lista.map((it) => ({ html: `<img src="${esc(it.foto)}" alt="${esc(it.nome)}" style="background:#fff">`, legenda: it.nome })), Math.max(0, lista.findIndex((it) => it.id === a.dataset.ampliar)));
   }
 });
