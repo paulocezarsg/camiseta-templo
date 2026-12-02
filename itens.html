@@ -836,6 +836,50 @@ body.travado .barra.ver{transform:translateY(calc(100% + 40px));opacity:0;pointe
 .barra-lista strong{font:700 17px/1.1 var(--sans);font-variant-numeric:tabular-nums}
 .barra-lista .btn{margin-left:auto;padding:12px 18px;font-size:14px}
 @media (min-width:900px){.barra-lista{left:auto;right:28px;bottom:28px;min-width:380px}}
+
+/* =====================================================================
+   Catálogo em destaque, mais limpo
+   ===================================================================== */
+.catalogo{padding:86px 0 110px;background:linear-gradient(180deg,#fcf1e2 0,#fffaf3 260px,#fffaf3 100%)}
+.cat-cab{margin-bottom:34px}
+.cat-cab h2{color:var(--vinho-escuro);font-weight:600}
+.cat-cab h2 em{color:var(--dourado);font-weight:500}
+.cat-cab p{color:#3c1d14}
+.faixa-meta{box-shadow:none;border-color:#efe2cf;padding:16px 22px;border-radius:20px;margin-bottom:18px}
+.filtros{background:rgba(255,250,243,.95)}
+.grade-itens{gap:20px}
+.card-item{border-radius:22px;border:1px solid #efe4d4;box-shadow:none;transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s}
+.card-item:hover{transform:translateY(-4px);border-color:#e4d2b6;box-shadow:0 26px 50px -34px rgba(74,10,20,.45)}
+.ci-foto{border-bottom:0;margin:10px 10px 0;width:calc(100% - 20px);border-radius:16px;background:#fff}
+.ci-foto img{width:84%;height:84%}
+.ci-corpo{gap:7px;padding:12px 18px 18px}
+.ci-local{display:block;font:600 10.5px/1.35 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#a0606a}
+.ci-nome{font:600 18px/1.25 var(--serif);color:var(--vinho-escuro)}
+.ci-medida{margin-top:-3px;font-size:12.5px;color:var(--suave)}
+.ci-preco{margin-top:auto;padding-top:6px;gap:2px 6px}
+.ci-preco b{font-size:20px;color:var(--tinta)}
+.ci-preco small{font-size:13px}
+.ci-prog{gap:5px}
+.ci-prog .trilho{height:4px;background:#f2e9dc}
+.ci-prog small{font-size:12px}
+.ci-acoes{margin-top:6px}
+.btn-doar{background:#fff;color:var(--vinho);box-shadow:inset 0 0 0 1.5px var(--vinho);padding:12px 16px;font-size:14px}
+.btn-doar .ico{width:17px;height:17px}
+.btn-doar:hover,.btn-doar:focus-visible{background:var(--vinho);color:#fff;box-shadow:0 14px 26px -16px rgba(74,10,20,.85)}
+.ci-acoes .btn[disabled]{background:#f6efe5;color:var(--suave-2)}
+.ci-selo{left:10px;top:10px}
+@media (max-width:560px){
+  .catalogo{padding:56px 0 80px}
+  .cat-cab{margin-bottom:22px}
+  .grade-itens{gap:12px}
+  .card-item{border-radius:18px}
+  .ci-foto{margin:6px 6px 0;width:calc(100% - 12px);border-radius:13px}
+  .ci-corpo{padding:10px 12px 14px;gap:6px}
+  .ci-local{font-size:9.5px}
+  .ci-nome{font-size:15px}
+  .ci-preco b{font-size:17px}
+  .btn-doar{padding:11px 10px;font-size:13.5px}
+}
 /* celular: filtros numa linha só */
 @media (max-width:700px){.filtros-linha{flex-direction:row;flex-wrap:nowrap;align-items:center;gap:10px}.contagem-itens{flex-basis:auto;font-size:13px;white-space:nowrap}.so-falta{font-size:12.5px;gap:6px;align-self:center}.so-falta input{width:16px;height:16px}.ordem span{display:none}.ordem select{height:36px;font-size:12.5px;padding:0 28px 0 12px}.filtros{padding-top:9px;padding-bottom:9px}}
 @media (max-width:360px){.contagem-itens{display:none}}
@@ -895,8 +939,8 @@ body.travado .barra.ver{transform:translateY(calc(100% + 40px));opacity:0;pointe
       <span class="marca-nome" data-nucleo></span>
     </a>
     <nav class="menu" aria-label="Seções">
-      <a href="#itens">Os itens</a>
-      <a href="#palavras">Palavras</a>
+      <a href="#catalogo">Os itens</a>
+      <a href="#como">Como doar</a>
       <a href="#video">Vídeo</a>
       <a href="#templo">O templo</a>
       <a href="/">A camiseta</a>
@@ -930,28 +974,15 @@ body.travado .barra.ver{transform:translateY(calc(100% + 40px));opacity:0;pointe
   </svg>
 </section>
 
-<!-- ================= os itens ================= -->
-<section class="it-passos" id="itens">
-  <img class="passos-folhas" src="fotos/itens-folhas.webp" alt="" aria-hidden="true">
-  <div class="wrap">
-    <div class="secao-cab aparece">
-      <span class="olho olho-duplo">Os itens</span>
-      <h2>O que o templo <em>precisa</em></h2>
-      <p>Você doa o valor do item e o núcleo faz a compra. A barra mostra quanto de cada um já foi doado.</p>
-    </div>
-    <div class="passos3 aparece">
-      <svg class="passos-linha" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 110 C 120 60 220 70 330 66 C 520 60 560 80 640 66 C 760 46 820 80 960 64 C 1060 54 1140 40 1230 30" fill="none" stroke="#d9a441" stroke-width="5" stroke-linecap="round"/></svg>
-      <div class="passo3"><span class="p-n">1</span><span class="p-ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 8h6l5 22h22l4-15H13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="38" r="3" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="34" cy="38" r="3" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></span><span class="p-div"></span><div><b>Escolha os itens</b><p>Junte quantos quiser na sua lista, em um pedido só.</p></div></div>
-      <div class="passo3"><span class="p-n">2</span><span class="p-ico"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="11" width="38" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M5 19h38M11 29h8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span><span class="p-div"></span><div><b>Doe como preferir</b><p data-como-pagar></p></div></div>
-      <div class="passo3"><span class="p-n">3</span><span class="p-ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 22s-9-5.6-9-11.4A5 5 0 0 1 24 8a5 5 0 0 1 9 2.6C33 16.4 24 22 24 22z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M4 34l6-5c2-1.6 4-2 6-2h9a3 3 0 0 1 0 6h-7M25 33l10-6a3 3 0 0 1 4 4l-11 9c-1.4 1-3 1.6-4.6 1.6H12l-4 3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="p-div"></span><div><b>O núcleo compra</b><p>Com a doação confirmada, o item entra na conta e a barra avança.</p></div></div>
-    </div>
-  </div>
-  <img class="passos-base" src="fotos/itens-base.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
-</section>
 
 <!-- ================= catálogo ================= -->
 <section class="catalogo" id="catalogo">
   <div class="wrap">
+    <div class="secao-cab cat-cab">
+      <span class="olho olho-duplo">Os itens</span>
+      <h2>O que o templo <em>precisa</em></h2>
+      <p>Escolha um item, doe o valor e acompanhe quanto de cada um já foi doado.</p>
+    </div>
     <div class="aviso-definir" data-aviso-definir hidden><svg class="ico"><use href="#i-info"/></svg><span>Os valores e as quantidades dos itens estão sendo definidos. Em breve você poderá doar por aqui.</span></div>
     <div class="faixa-meta" data-meta></div>
     <div class="filtros" data-filtros>
@@ -965,16 +996,25 @@ body.travado .barra.ver{transform:translateY(calc(100% + 40px));opacity:0;pointe
   </div>
 </section>
 
-<!-- ================= palavras ================= -->
-<section class="secao palavras" id="palavras">
+<!-- ================= como funciona ================= -->
+<section class="it-passos" id="como">
+  <img class="passos-folhas" src="fotos/itens-folhas.webp" alt="" aria-hidden="true">
   <div class="wrap">
     <div class="secao-cab aparece">
-      <span class="olho">Palavras</span>
-      <h2>Vozes desta <em>história</em></h2>
+      <span class="olho olho-duplo">Como funciona</span>
+      <h2>Doar é <em>simples</em></h2>
+      <p>Você doa o valor do item e o núcleo faz a compra. A barra de cada item mostra quanto já foi doado.</p>
     </div>
-    <div class="palavras-grade" data-palavras></div>
+    <div class="passos3 aparece">
+      <svg class="passos-linha" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 110 C 120 60 220 70 330 66 C 520 60 560 80 640 66 C 760 46 820 80 960 64 C 1060 54 1140 40 1230 30" fill="none" stroke="#d9a441" stroke-width="5" stroke-linecap="round"/></svg>
+      <div class="passo3"><span class="p-n">1</span><span class="p-ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 8h6l5 22h22l4-15H13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="38" r="3" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="34" cy="38" r="3" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></span><span class="p-div"></span><div><b>Escolha os itens</b><p>Junte quantos quiser na sua lista, em um pedido só.</p></div></div>
+      <div class="passo3"><span class="p-n">2</span><span class="p-ico"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="11" width="38" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M5 19h38M11 29h8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span><span class="p-div"></span><div><b>Doe como preferir</b><p data-como-pagar></p></div></div>
+      <div class="passo3"><span class="p-n">3</span><span class="p-ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 22s-9-5.6-9-11.4A5 5 0 0 1 24 8a5 5 0 0 1 9 2.6C33 16.4 24 22 24 22z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M4 34l6-5c2-1.6 4-2 6-2h9a3 3 0 0 1 0 6h-7M25 33l10-6a3 3 0 0 1 4 4l-11 9c-1.4 1-3 1.6-4.6 1.6H12l-4 3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="p-div"></span><div><b>O núcleo compra</b><p>Com a doação confirmada, o item entra na conta e a barra avança.</p></div></div>
+    </div>
   </div>
+  <img class="passos-base" src="fotos/itens-base.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
 </section>
+
 
 <!-- ================= a estampa ================= -->
 <section class="estampa" id="estampa">
@@ -1032,7 +1072,7 @@ body.travado .barra.ver{transform:translateY(calc(100% + 40px));opacity:0;pointe
       </div>
       <div>
         <h4>Navegue</h4>
-        <nav aria-label="Rodapé"><a href="#itens">Os itens</a><a href="#palavras">Palavras</a><a href="#video">Vídeo</a><a href="#templo">O templo</a><a href="/">A camiseta</a></nav>
+        <nav aria-label="Rodapé"><a href="#catalogo">Os itens</a><a href="#como">Como doar</a><a href="#video">Vídeo</a><a href="#templo">O templo</a><a href="/">A camiseta</a></nav>
       </div>
       <div class="vendedor">
         <h4>Doações</h4>
@@ -1150,7 +1190,7 @@ body.travado .barra.ver{transform:translateY(calc(100% + 40px));opacity:0;pointe
 <div class="toast" data-toast role="status" aria-live="polite"><svg class="ico"><use href="#i-check"/></svg><span></span></div>
 
 <script type="module">
-import { LOJA, EVENTO, TEXTOS, VIDEO, PRODUTO, PAGAMENTO, parcelasDe } from "./produto.js";
+import { LOJA, EVENTO, VIDEO, PRODUTO, PAGAMENTO, parcelasDe } from "./produto.js";
 import { CATALOGO, ITENS, itemDe, itemAberto } from "./catalogo.js";
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -1192,7 +1232,6 @@ function raios({ n = 59, r1 = 230, rMax = 495, traco = 1.5, de = 184, ate = 356 
   }
   return `<svg viewBox="0 0 1000 500" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="${traco}" stroke-linecap="round"/></svg>`;
 }
-const reservado = (texto) => `<div class="reservado"><b>${icone("pincel")} Texto a definir</b>${esc(texto)}</div>`;
 
 /* ===================== textos e seções mantidas da loja ===================== */
 function preencherTextos() {
@@ -1211,47 +1250,11 @@ function preencherTextos() {
   if (VIDEO.texto) { $("[data-video-texto]").textContent = VIDEO.texto; $("[data-video-texto]").hidden = false; }
   montarVideo();
   $("[data-arte-alt]").setAttribute("aria-label", `Estampa: o templo desenhado a traço, a estrela, os raios e a frase “${EVENTO.frase}”`);
-  // palavras
-  $("[data-palavras]").innerHTML = TEXTOS.map((t) => `
-    <figure class="palavra aparece">
-      <span class="aspas" aria-hidden="true">“</span>
-      ${t.titulo ? `<h3>${esc(t.titulo)}</h3>` : ""}
-      <div class="palavra-texto">${t.paragrafos?.length ? t.paragrafos.map((x) => `<p>${esc(x)}</p>`).join("") : reservado(`Espaço reservado para o texto de ${t.nome}.`)}</div>
-      <button type="button" class="ler-mais" hidden aria-expanded="false"><span>Ler mensagem completa</span><svg class="ico"><use href="#i-baixo"/></svg></button>
-      <figcaption>${t.foto ? `<img class="retrato" src="${esc(t.foto)}" alt="${esc(t.nome)}" loading="lazy" decoding="async">` : ""}<span><b>${esc(t.nome)}</b>${t.papel ? `<small>${esc(t.papel)}</small>` : ""}</span></figcaption>
-    </figure>`).join("");
   const contatos = [];
   if (LOJA.whatsapp) contatos.push(`<a href="https://wa.me/${so(LOJA.whatsapp)}" target="_blank" rel="noopener">WhatsApp</a>`);
   if (LOJA.email) contatos.push(`<a href="mailto:${esc(LOJA.email)}">${esc(LOJA.email)}</a>`);
   if (LOJA.instagram) contatos.push(`<a href="https://instagram.com/${esc(LOJA.instagram)}" target="_blank" rel="noopener">@${esc(LOJA.instagram)}</a>`);
   $("[data-contatos]").innerHTML = contatos.join("");
-}
-function alinharFalas() {
-  const falas = $$(".palavra");
-  falas.forEach((f) => { if (!f.classList.contains("aberta")) $(".palavra-texto", f).style.maxHeight = "none"; });
-  const alturas = falas.map((f) => $(".palavra-texto", f).scrollHeight);
-  const limite = Math.max(260, Math.min(...alturas));
-  falas.forEach((f, i) => {
-    const caixa = $(".palavra-texto", f), botao = $(".ler-mais", f), sobra = alturas[i] > limite + 24;
-    f.classList.toggle("cortada", sobra);
-    botao.hidden = !sobra;
-    if (!f.classList.contains("aberta")) caixa.style.maxHeight = sobra ? limite + "px" : "none";
-  });
-}
-function ligarFalas() {
-  $("[data-palavras]").addEventListener("click", (e) => {
-    const botao = e.target.closest(".ler-mais");
-    if (!botao) return;
-    const f = botao.closest(".palavra"), caixa = $(".palavra-texto", f), abrir = !f.classList.contains("aberta");
-    if (abrir) caixa.style.maxHeight = caixa.scrollHeight + "px";
-    f.classList.toggle("aberta", abrir);
-    botao.setAttribute("aria-expanded", String(abrir));
-    $("span", botao).textContent = abrir ? "Recolher" : "Ler mensagem completa";
-    if (!abrir) { alinharFalas(); f.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
-  });
-  let t; addEventListener("resize", () => { clearTimeout(t); t = setTimeout(alinharFalas, 150); });
-  if (document.fonts?.ready) document.fonts.ready.then(alinharFalas);
-  alinharFalas();
 }
 function idYoutube(url) { const m = String(url || "").match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/); return m ? m[1] : ""; }
 function montarVideo() {
@@ -1292,17 +1295,17 @@ function cardItem(it) {
   const aberto = itemAberto(it), resta = falta(it), feitos = Math.min(doados(it), it.precisa || 0), noCarrinho = naLista(it.id);
   const completo = aberto && !resta;
   const selo = completo ? `<span class="ci-selo ok">${icone("check")} Doado</span>` : aberto && resta <= 2 && it.precisa > 2 ? `<span class="ci-selo">Faltam ${resta}</span>` : "";
-  const preco = aberto ? `<b>${brl(it.preco)}</b><small>por ${esc(it.unidade)}</small>` : `<span class="definir">Valor a definir</span>`;
+  const preco = aberto ? `<b>${brl(it.preco)}</b>${it.unidade !== "unidade" ? `<small>/ ${esc(it.unidade)}</small>` : ""}` : `<span class="definir">Valor a definir</span>`;
   const prog = aberto ? `<div class="ci-prog"><div class="trilho" role="progressbar" aria-label="Doados" aria-valuemin="0" aria-valuemax="${it.precisa}" aria-valuenow="${feitos}"><i style="width:${(feitos / it.precisa) * 100}%"></i></div><small><b>${feitos} de ${it.precisa}</b> doados${resta ? `<span class="ci-falta"> · faltam ${resta}</span>` : ""}</small></div>` : "";
   let acoes;
   if (!aberto) acoes = `<button class="btn" type="button" disabled>Em breve</button>`;
   else if (completo) acoes = `<button class="btn" type="button" disabled>${icone("check")} Já doado</button>`;
   else if (noCarrinho) acoes = `<div class="ci-na-lista"><span>${icone("check")} Na sua lista</span><div class="qtd mini" data-qtd-item="${it.id}"><button type="button" data-menos aria-label="Diminuir">${icone("menos")}</button><input type="number" min="1" inputmode="numeric" aria-label="Quantidade de ${esc(it.nome)}"><button type="button" data-mais aria-label="Aumentar">${icone("mais")}</button></div></div>`;
-  else acoes = `<button class="btn btn-cafe" type="button" data-doar="${it.id}">${icone("presente")} Doar este item</button>`;
+  else acoes = `<button class="btn btn-doar" type="button" data-doar="${it.id}">${icone("presente")} Doar</button>`;
   return `<article class="card-item${completo ? " completo" : ""}" data-card="${it.id}">
     <button type="button" class="ci-foto" data-ampliar="${it.id}" aria-label="Ampliar: ${esc(it.nome)}"><img src="${esc(it.foto)}" alt="${esc(it.nome)}" loading="lazy" decoding="async">${selo}</button>
     <div class="ci-corpo">
-      ${it.local ? `<span class="ci-local">${icone("pin")}${esc(it.local)}</span>` : ""}
+      ${it.local ? `<span class="ci-local">${esc(it.local)}</span>` : ""}
       <h3 class="ci-nome">${esc(it.nome)}</h3>
       ${it.medida ? `<span class="ci-medida">${esc(it.medida)}</span>` : ""}
       <div class="ci-preco">${preco}</div>
@@ -1665,7 +1668,6 @@ async function carregarVendidos() {
 preencherTextos();
 ligarCena();
 ligarGaleria();
-ligarFalas();
 pintarTudo();
 efeitos();
 carregarVendidos();
