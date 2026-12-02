@@ -675,34 +675,39 @@ body.travado .barra.ver{transform:translateY(calc(100% + 40px));opacity:0;pointe
 .olho-duplo::before,.olho-duplo::after{content:"";width:44px;height:1.5px;background:var(--dourado);opacity:.9}
 .secao-cab .olho-duplo::after{display:block}
 /* capa */
-.it-capa{position:relative;overflow:hidden;isolation:isolate;min-height:clamp(600px,44vw,820px);display:flex;align-items:center;padding:40px 0 120px;background:linear-gradient(90deg,#fdf3e3 0,#fcefdc 40%,#f9e6cc 100%)}
-.capa-foto{position:absolute;top:0;right:0;bottom:0;width:80%;background:url("fotos/itens-capa.webp") 50% 45%/cover no-repeat}
-.capa-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fcf0de 0,rgba(252,240,222,.9) 12%,rgba(252,240,222,.55) 26%,rgba(252,240,222,.12) 38%,rgba(252,240,222,0) 46%)}
-.capa-folhas{position:absolute;left:-30px;top:-18px;width:min(330px,34vw);opacity:.95;pointer-events:none;z-index:1}
-.capa-grade{position:relative;z-index:2;width:100%}
-.capa-texto{max-width:560px}
-.it-capa h1{font-size:clamp(42px,5vw,76px);font-weight:600;letter-spacing:-.025em;line-height:1.02;margin:20px 0 26px;color:var(--vinho-escuro)}
-.destaque-capa{position:relative;display:inline-block;color:var(--dourado)}
+.it-capa{position:relative;overflow:hidden;isolation:isolate;min-height:clamp(600px,48vw,880px);display:flex;align-items:center;padding:56px 0 72px;background:#fcefdc}
+.capa-foto{position:absolute;inset:0;background:url("fotos/itens-capa.webp") 62% 58%/cover no-repeat}
+.capa-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(252,240,222,.55) 0,rgba(252,240,222,.35) 22%,rgba(252,240,222,0) 40%),linear-gradient(180deg,rgba(252,241,226,0) 82%,#fcf1e2 100%)}
+.capa-folhas{display:none}
+.capa-grade{position:relative;z-index:2;width:100%;max-width:none;padding:0 clamp(20px,6.2vw,120px)}
+.capa-texto{max-width:600px}
+.it-capa h1{font-size:clamp(44px,4.9vw,84px);font-weight:600;letter-spacing:-.025em;line-height:1.02;margin:22px 0 30px;color:var(--vinho-escuro)}
+.destaque-capa{position:relative;z-index:0;display:inline-block;color:var(--dourado)}
 .destaque-capa em{font-style:italic;font-weight:500}
 .destaque-capa svg{position:absolute;left:-1%;bottom:-.16em;width:100%;height:.26em;z-index:-1}
-.destaque-capa{z-index:0}
-.it-capa .lead{font-size:clamp(17px,1.4vw,21px);line-height:1.55;color:#3c1d14;max-width:470px;margin:0 0 32px}
+.it-capa .lead{font-size:clamp(17px,1.35vw,22px);line-height:1.5;color:#3c1d14;max-width:500px;margin:0 0 38px}
 .it-capa .lead b{color:var(--vinho-escuro)}
 .it-capa .heroi-acoes{display:flex;flex-wrap:wrap;gap:14px;margin:0;position:static;order:0;max-width:none;justify-content:flex-start;animation:none}
-.it-capa .heroi-acoes .btn{padding:18px 32px;font-size:16px}
-.it-capa .btn-linha{background:rgba(255,250,242,.7);box-shadow:inset 0 0 0 1.5px #c7a77e;color:var(--vinho-escuro)}
-.capa-onda{position:absolute;left:0;right:0;bottom:-2px;width:100%;height:90px;z-index:2}
-@media (max-width:960px){
-  .it-capa{display:block;min-height:0;padding:30px 0 0;background:#fcf0de}
-  .capa-foto::after{display:none}
-  .capa-foto{position:relative;inset:auto;width:100%;background-size:cover;height:clamp(260px,62vw,420px);margin-top:26px;background-position:40% 60%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%);mask-image:linear-gradient(180deg,transparent 0,#000 22%)}
-  .capa-texto{max-width:none}
-  .capa-folhas{width:200px;left:auto;right:-40px;top:-24px;transform:scaleX(-1);opacity:.75}
-  .it-capa .heroi-acoes .btn{flex:1 1 auto;padding:16px 18px;font-size:15px}
-  .capa-onda{height:56px}
-  .it-capa{display:flex;flex-direction:column}
-  .capa-grade{order:1}.capa-foto{order:2}
+.it-capa .heroi-acoes .btn{padding:18px 34px;font-size:16px}
+.it-capa .btn-linha{background:rgba(255,250,242,.82);box-shadow:inset 0 0 0 1.5px #c7a77e;color:var(--vinho-escuro)}
+.capa-onda{display:none}
+/* celular: a foto em cima, como um banner, e o texto num cartão que sobe sobre ela */
+@media (max-width:860px){
+  .it-capa{display:block;min-height:0;padding:0;background:#fcf1e2}
+  .capa-foto{position:relative;inset:auto;height:clamp(250px,68vw,440px);background-position:80% 45%;background-size:cover}
+  .capa-foto::after{background:linear-gradient(180deg,rgba(252,241,226,0) 55%,rgba(252,241,226,.9) 92%,#fcf1e2 100%)}
+  .capa-grade{margin-top:-56px;padding:0 16px}
+  .capa-texto{max-width:none;padding:24px 20px 26px;border-radius:28px;background:rgba(253,245,234,.96);box-shadow:0 24px 50px -34px rgba(74,10,20,.55),inset 0 0 0 1px #f0dfc6;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .it-capa .olho-duplo{gap:10px;font-size:10.5px;letter-spacing:.26em}
+  .it-capa .olho-duplo::before,.it-capa .olho-duplo::after{width:26px}
+  .it-capa h1{font-size:clamp(34px,9.6vw,48px);margin:14px 0 20px}
+  .it-capa .lead{font-size:15.5px;margin:0 0 22px}
+  .it-capa .heroi-acoes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .it-capa .heroi-acoes .btn{padding:15px 10px;font-size:14.5px;white-space:nowrap}
 }
+@media (max-width:360px){.it-capa .heroi-acoes{grid-template-columns:1fr}}
+@media (min-width:861px) and (max-width:1280px){.capa-foto{background-position:78% 58%}.capa-foto::after{background:linear-gradient(90deg,rgba(252,240,222,.92) 0,rgba(252,240,222,.8) 30%,rgba(252,240,222,.35) 46%,rgba(252,240,222,0) 58%),linear-gradient(180deg,rgba(252,241,226,0) 82%,#fcf1e2 100%)}.it-capa .lead{max-width:440px}}
+@media (max-width:560px){.ci-falta{display:none}}
 /* os itens: três passos */
 .it-passos{position:relative;overflow:hidden;padding:96px 0 0;background:radial-gradient(900px 420px at 50% 0%,#fff8ee,rgba(255,248,238,0) 70%),linear-gradient(180deg,#fcf1e2,#fbf2e6)}
 .passos-folhas{position:absolute;left:-40px;top:-20px;width:min(380px,30vw);pointer-events:none}
@@ -825,11 +830,15 @@ body.travado .barra.ver{transform:translateY(calc(100% + 40px));opacity:0;pointe
 
 /* barra no celular */
 .barra-lista{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 18px;border-radius:999px;background:var(--cafe);color:var(--creme);box-shadow:0 20px 40px -14px rgba(42,28,18,.75);transform:translateY(140%);transition:transform .35s var(--ease)}
-.barra-lista.ver{transform:none}
+.barra-lista.ver{transform:none;visibility:visible;transition:transform .35s var(--ease),visibility 0s}
+.barra-lista:not(.ver){visibility:hidden;transition:transform .35s var(--ease),visibility 0s .35s}
 .barra-lista small{display:block;font-size:11.5px;color:#d9c7ae}
 .barra-lista strong{font:700 17px/1.1 var(--sans);font-variant-numeric:tabular-nums}
 .barra-lista .btn{margin-left:auto;padding:12px 18px;font-size:14px}
 @media (min-width:900px){.barra-lista{left:auto;right:28px;bottom:28px;min-width:380px}}
+/* celular: filtros numa linha só */
+@media (max-width:700px){.filtros-linha{flex-direction:row;flex-wrap:nowrap;align-items:center;gap:10px}.contagem-itens{flex-basis:auto;font-size:13px;white-space:nowrap}.so-falta{font-size:12.5px;gap:6px;align-self:center}.so-falta input{width:16px;height:16px}.ordem span{display:none}.ordem select{height:36px;font-size:12.5px;padding:0 28px 0 12px}.filtros{padding-top:9px;padding-bottom:9px}}
+@media (max-width:360px){.contagem-itens{display:none}}
 </style>
 </head>
 <body>
@@ -902,7 +911,7 @@ body.travado .barra.ver{transform:translateY(calc(100% + 40px));opacity:0;pointe
 <!-- ================= capa ================= -->
 <section class="it-capa">
   <img class="capa-folhas" src="fotos/itens-folhas.webp" alt="" aria-hidden="true">
-  <div class="capa-foto" role="img" aria-label="O novo templo com uma porta de madeira, um chuveiro e uma torneira em primeiro plano"></div>
+  <div class="capa-foto" role="img" aria-label="O novo templo do Núcleo Estrela Bonita ao entardecer"></div>
   <div class="wrap capa-grade">
     <div class="capa-texto">
       <span class="olho olho-duplo">Lista do templo</span>
@@ -1284,7 +1293,7 @@ function cardItem(it) {
   const completo = aberto && !resta;
   const selo = completo ? `<span class="ci-selo ok">${icone("check")} Doado</span>` : aberto && resta <= 2 && it.precisa > 2 ? `<span class="ci-selo">Faltam ${resta}</span>` : "";
   const preco = aberto ? `<b>${brl(it.preco)}</b><small>por ${esc(it.unidade)}</small>` : `<span class="definir">Valor a definir</span>`;
-  const prog = aberto ? `<div class="ci-prog"><div class="trilho" role="progressbar" aria-label="Doados" aria-valuemin="0" aria-valuemax="${it.precisa}" aria-valuenow="${feitos}"><i style="width:${(feitos / it.precisa) * 100}%"></i></div><small><b>${feitos} de ${it.precisa}</b> doados${resta ? ` · faltam ${resta}` : ""}</small></div>` : "";
+  const prog = aberto ? `<div class="ci-prog"><div class="trilho" role="progressbar" aria-label="Doados" aria-valuemin="0" aria-valuemax="${it.precisa}" aria-valuenow="${feitos}"><i style="width:${(feitos / it.precisa) * 100}%"></i></div><small><b>${feitos} de ${it.precisa}</b> doados${resta ? `<span class="ci-falta"> · faltam ${resta}</span>` : ""}</small></div>` : "";
   let acoes;
   if (!aberto) acoes = `<button class="btn" type="button" disabled>Em breve</button>`;
   else if (completo) acoes = `<button class="btn" type="button" disabled>${icone("check")} Já doado</button>`;
