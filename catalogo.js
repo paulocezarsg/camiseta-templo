@@ -8,9 +8,9 @@
      preco    valor de UMA unidade, em centavos (ex.: 45000 = R$ 450,00)
      precisa  quantas unidades o templo precisa. null = quantidade a definir
      doado    true quando o item já foi doado (aparece como "Doado" e não recebe mais doação)
-     cota     valor de uma cota, em centavos (10000 = R$ 100, 50000 = R$ 500). Com cota, o item é doado em cotas,
+     cota     valor de uma cota, em centavos (10000 = R$ 100, 50000 = R$ 500, 150000 = R$ 1.500). Com cota, o item é doado em cotas,
               como numa lista de casamento: o total do item (preço × quantidade) vira um número inteiro de cotas
-              (arredondado para cima) e cada cota aparece como um tijolinho no muro do cartão.
+              (arredondado para cima) e cada cota aparece como uma parte da barra do cartão.
      foto     arquivo em fotos/itens (quadrado, 640 × 640)
    O site conta sozinho quantas unidades já foram doadas pela página (boleto registrado ou pagamento confirmado). */
 
@@ -29,7 +29,7 @@ const item = (id, nome, local, preco, precisa, extra = {}) =>
 
 export const ITENS = [
   // ---------- portas e janelas ----------
-  item("portas", "Porta de madeira", "Templo, Sala do Vegetal e Berçário", 328333, 6, { cota: 50000 }),
+  item("portas", "Porta de madeira", "Templo, Sala do Vegetal e Berçário", 328333, 6, { cota: 150000 }),
   item("janelas-templo", "Janela de madeira", "Templo", 50000, 4, { cota: 50000 }),
   item("janelas-bercario", "Janela de correr", "Berçário e Sala do Vegetal", 157533, 3, { cota: 50000 }),
 
@@ -73,7 +73,7 @@ export const ITENS = [
   item("lixeiras", "Lixeira", "", 3500, 3),
 
   // ---------- piso e revestimento ----------
-  item("piso", "Piso", "Banheiro do Berçário e Sala do Vegetal", 8000, 86, { unidade: "m²", medida: "86,06 m² no total", cota: 10000 }),
+  item("piso", "Piso", "Banheiro do Berçário e Sala do Vegetal", 8000, 86, { unidade: "m²", medida: "86,06 m² no total", cota: 50000 }),
   item("azulejo", "Azulejo cerâmico decorado", "Templo", 30000, 1, { doado: true }),
 
   // ---------- Berçário ----------
@@ -90,7 +90,7 @@ for (const [i, it] of ITENS.entries()) {
   if (!it.cota || it.doado) continue;
   const total = it.preco * it.precisa;
   ITENS[i] = { ...it, precoItem: it.preco, qtdItem: it.precisa, unidadeItem: it.unidade, preco: it.cota, precisa: Math.ceil(total / it.cota), unidade: "cota",
-    nomeDoacao: `${it.nome} (cota de R$ ${it.cota / 100})` };
+    nomeDoacao: `${it.nome} (cota de R$ ${(it.cota / 100).toLocaleString("pt-BR")})` };
 }
 
 export const itemDe = (id) => ITENS.find((i) => i.id === id) || null;
