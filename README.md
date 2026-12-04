@@ -226,7 +226,10 @@ Na Vercel ficam as variáveis abaixo. O token sai do PagBank, em **Vendas → In
 
 O PagBank hospeda a tela de pagamento (os dados do cartão nunca passam pelo nosso servidor) e avisa o pagamento em `api/pagbank-webhook.js`, que atualiza o pedido na planilha.
 
-## Itens para o novo templo (página /itens)
+## Itens para o novo templo (obra-estrelabonita.vercel.app)
+
+Endereço próprio: **https://obra-estrelabonita.vercel.app** (domínio do mesmo projeto na Vercel; o `vercel.json` faz a raiz desse endereço abrir a página `itens.html`, e o antigo `camiseta-templo.vercel.app/itens` redireciona para ele). O banco, o PagBank e o painel são os mesmos da camiseta.
+
 
 Página "Ajude a equipar nossos espaços" (Templo, Berçário e Quartinho do Vegetal), em vinho e dourado. Catálogo de doação no estilo lista de presentes: cada item mostra foto, preço por unidade, quanto o templo precisa e uma barra de quanto já foi doado. A pessoa junta itens na **Minha lista** e doa com **Pix ou cartão** (PagBank, até 10x; até 3x sem juros) ou, se for sócia, no **boleto** (em até 3x, no boleto do mês subsequente). Abaixo do catálogo ficam as seções Palavras, Um convite, Vídeo e O templo, iguais às da loja.
 

@@ -52,5 +52,30 @@
         }
       ]
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "obra-estrelabonita.vercel.app"
+        }
+      ],
+      "destination": "/itens"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/itens",
+      "has": [
+        {
+          "type": "host",
+          "value": "camiseta-templo.vercel.app"
+        }
+      ],
+      "destination": "https://obra-estrelabonita.vercel.app/",
+      "permanent": false
+    }
   ]
 }
