@@ -232,6 +232,8 @@ Página "Ajude a equipar nossos espaços" (Templo, Berçário e Quartinho do Veg
 
 **Preços e quantidades:** em `catalogo.js`, cada item tem `preco` (em centavos, por unidade), `precisa` (quantas unidades), `local` (onde vai: Banheiro do Berçário, Sala do Vegetal...), `medida` e `unidade` ("unidade", "barra", "m²", "lata"). Os itens aparecem todos juntos, na ordem do arquivo (a pessoa pode reordenar por valor ou pelo que mais falta). Os 13 primeiros vêm da tabela do núcleo; os marcados com `estimado: true` tiveram preço e quantidade estimados. Com `preco` ou `precisa` em `null`, o item aparece com "Valor a definir" e o botão "Em breve". Fotos novas vão em `fotos/itens/` (fundo branco, quadradas).
 
+**Cotas:** itens com `cota` em `catalogo.js` (R$ 100 ou R$ 500) são doados em cotas, como numa lista de casamento: o total do item vira um número inteiro de cotas (arredondado para cima) e o cartão mostra um muro de tijolinhos, um por cota, que fica dourado conforme as cotas são doadas.
+
 **Contagem:** o site conta como doado o boleto registrado, o pagamento confirmado (ou em análise) e, por 1 hora, o checkout do PagBank ainda não pago (para duas pessoas não doarem a mesma última unidade). Quando um item chega à quantidade, ele aparece como "Já doado" e o servidor não aceita mais doações dele.
 
 **Painel:** a aba **Itens do templo** mostra o arrecadado, as doações (com ficha, cancelamento e reativação) e o progresso de cada item, e exporta a planilha das doações. As doações no boleto entram no **Exportar → Para o boleto**, somadas às da camiseta de cada sócio. As doações ficam guardadas à parte (`cam:doacao:*`), fora dos pedidos da camiseta, da produção e da planilha do admin.

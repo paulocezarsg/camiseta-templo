@@ -899,6 +899,21 @@ body.travado .barra.ver{transform:translateY(calc(100% + 40px));opacity:0;pointe
 [data-modal=checkout] .parc b{font-size:17px}
 [data-modal=checkout] .parc small{font-size:11.5px}
 @media (max-width:560px){[data-modal=checkout] .parc-ops{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* cotas: tijolinhos */
+.muro{display:block;max-width:100%;height:auto;margin:4px 0 2px;overflow:visible}
+.t-chao{fill:none;stroke:#e6d3b2;stroke-width:1.2;stroke-linecap:round}
+.t-off{fill:#fffaf2;stroke:#e3c68f;stroke-width:.9}
+.t-on{fill:#d4a03c;stroke:#b98422;stroke-width:.6}
+.ci-cotas small b{color:var(--vinho-escuro)}
+.ci-cota{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:6px;padding:6px 11px 6px 9px;border-radius:999px;background:#fff8ea;color:#8a5a12;font:700 11.5px/1 var(--sans);letter-spacing:.02em;box-shadow:inset 0 0 0 1.2px #ecd3a0,0 8px 18px -12px rgba(122,70,20,.6)}
+.ci-cota::before{content:"";width:13px;height:9px;border-radius:2px;background:linear-gradient(#d4a03c,#d4a03c) 0 0/5.5px 3.6px no-repeat,linear-gradient(#d4a03c,#d4a03c) 7px 0/5.5px 3.6px no-repeat,linear-gradient(#d4a03c,#d4a03c) 3.5px 5.2px/5.5px 3.6px no-repeat}
+.ci-cota.grande{background:var(--vinho);color:#fff;box-shadow:0 8px 18px -10px rgba(74,10,20,.8)}
+.ci-cota.grande::before{background:linear-gradient(#f0c35c,#f0c35c) 0 0/5.5px 3.6px no-repeat,linear-gradient(#f0c35c,#f0c35c) 7px 0/5.5px 3.6px no-repeat,linear-gradient(#f0c35c,#f0c35c) 3.5px 5.2px/5.5px 3.6px no-repeat}
+.legenda-cotas{display:inline-flex;align-items:center;gap:14px;max-width:620px;margin:22px auto 0;padding:12px 18px 12px 14px;border-radius:18px;background:#fff;border:1px solid #efe0c6;text-align:left;font-size:14px;line-height:1.45;color:#3c1d14}
+.legenda-cotas svg{flex:none;width:58px;height:28px;overflow:visible}
+.legenda-cotas b{color:var(--vinho-escuro)}
+@media (max-width:560px){.legenda-cotas{font-size:13px;gap:10px;padding:10px 12px}.legenda-cotas svg{width:44px;height:21px}.ci-cota{right:6px;bottom:6px;padding:5px 8px 5px 7px;font-size:10px}}
 /* celular: filtros numa linha só */
 @media (max-width:700px){.filtros-linha{flex-direction:row;flex-wrap:nowrap;align-items:center;gap:10px}.contagem-itens{flex-basis:auto;font-size:13px;white-space:nowrap}.so-falta{font-size:12.5px;gap:6px;align-self:center}.so-falta input{width:16px;height:16px}.ordem span{display:none}.ordem select{height:36px;font-size:12.5px;padding:0 28px 0 12px}.filtros{padding-top:9px;padding-bottom:9px}}
 @media (max-width:360px){.contagem-itens{display:none}}
@@ -1001,6 +1016,7 @@ body.travado .barra.ver{transform:translateY(calc(100% + 40px));opacity:0;pointe
       <span class="olho olho-duplo">Os itens</span>
       <h2>O que o templo <em>precisa</em></h2>
       <p>Escolha um item, doe o valor e acompanhe quanto de cada um já foi doado.</p>
+      <div class="legenda-cotas"><svg viewBox="0 0 64 30" aria-hidden="true"><rect x="1" y="20" width="18" height="8" rx="2" class="t-on"/><rect x="22" y="20" width="18" height="8" rx="2" class="t-on"/><rect x="43" y="20" width="18" height="8" rx="2" class="t-off"/><rect x="11" y="10" width="18" height="8" rx="2" class="t-on"/><rect x="32" y="10" width="18" height="8" rx="2" class="t-off"/><rect x="22" y="0" width="18" height="8" rx="2" class="t-off"/></svg><span>Os itens maiores foram divididos em <b>cotas de R$ 100</b> e <b>R$ 500</b>, como numa lista de casamento. <b>Cada tijolinho é uma cota</b>: a cada doação, o muro sobe.</span></div>
     </div>
     <div class="aviso-definir" data-aviso-definir hidden><svg class="ico"><use href="#i-info"/></svg><span>Os valores e as quantidades dos itens estão sendo definidos. Em breve você poderá doar por aqui.</span></div>
     <div class="faixa-meta" data-meta></div>
@@ -1311,24 +1327,38 @@ function pintarMeta() {
 }
 const grupo = (it) => (itemAberto(it) ? 0 : it.doado ? 1 : 2);
 const ORDENS = { lista: () => 0, menor: (a, b) => grupo(a) - grupo(b) || a.preco - b.preco, maior: (a, b) => grupo(a) - grupo(b) || b.preco - a.preco, falta: (a, b) => grupo(a) - grupo(b) || falta(b) * b.preco - falta(a) * a.preco };
+/* Muro de tijolinhos: cada tijolinho é uma cota; os doados sobem a partir da base, em dourado. */
+function muro(n, cheios) {
+  const cols = n <= 6 ? n : n <= 12 ? Math.ceil(n / 2) : n <= 30 ? 10 : n <= 48 ? 12 : 14;
+  const linhas = Math.ceil(n / cols), w = 20, h = 9, g = 2.4, meio = linhas > 1 ? w / 2 : 0;
+  let t = "";
+  for (let i = 0; i < n; i++) {
+    const r = Math.floor(i / cols), c = i % cols;
+    const x = c * w + (r % 2 ? meio : 0) + g / 2, y = (linhas - 1 - r) * (h + g);
+    t += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(w - g).toFixed(1)}" height="${h}" rx="2.2" class="${i < cheios ? "t-on" : "t-off"}"/>`;
+  }
+  const W = cols * w + meio, H = linhas * (h + g) - g, k = 1.15;
+  t += `<path d="M-1 ${H + 2.2}H${W + 1}" class="t-chao"/>`;
+  return `<svg class="muro" width="${((W + 2) * k).toFixed(0)}" height="${((H + 4) * k).toFixed(0)}" viewBox="-1 -1 ${W + 2} ${H + 4}" preserveAspectRatio="xMinYMax meet" role="img" aria-label="${cheios} de ${n} cotas doadas">${t}</svg>`;
+}
 function cardItem(it) {
   const aberto = itemAberto(it), resta = falta(it), feitos = Math.min(doados(it), it.precisa || 0), noCarrinho = naLista(it.id);
   const completo = it.doado || (aberto && !resta), comValor = aberto || (it.doado && it.preco);
   const selo = completo ? `<span class="ci-doado" aria-hidden="true"><span>${icone("check")}Doado</span></span>` : aberto && resta <= 2 && it.precisa > 2 ? `<span class="ci-selo">Faltam ${resta}</span>` : "";
-  const preco = comValor ? `<b>${brl(it.preco)}</b>${it.unidade !== "unidade" ? `<small>/ ${esc(it.unidade)}</small>` : ""}` : `<span class="definir">Valor em orçamento</span>`;
-  const prog = it.doado ? `<div class="ci-prog"><div class="trilho"><i style="width:100%"></i></div><small><b>Doado</b>${it.precisa > 1 ? ` · ${it.precisa} unidades` : ""}</small></div>` : aberto ? `<div class="ci-prog"><div class="trilho" role="progressbar" aria-label="Doados" aria-valuemin="0" aria-valuemax="${it.precisa}" aria-valuenow="${feitos}"><i style="width:${(feitos / it.precisa) * 100}%"></i></div><small><b>${feitos} de ${it.precisa}</b> doados${resta ? `<span class="ci-falta"> · faltam ${resta}</span>` : ""}</small></div>` : "";
+  const preco = it.cota ? `<b>${brl(it.cota)}</b><small>por cota</small>` : comValor ? `<b>${brl(it.preco)}</b>${it.unidade !== "unidade" ? `<small>/ ${esc(it.unidade)}</small>` : ""}` : `<span class="definir">Valor em orçamento</span>`;
+  const prog = it.cota && aberto ? `<div class="ci-prog ci-cotas">${muro(it.precisa, feitos)}<small><b>${feitos} de ${it.precisa} cotas</b>${resta ? `<span class="ci-falta"> · faltam ${resta}</span>` : ""}</small></div>` : it.doado ? `<div class="ci-prog"><div class="trilho"><i style="width:100%"></i></div><small><b>Doado</b>${it.precisa > 1 ? ` · ${it.precisa} unidades` : ""}</small></div>` : aberto ? `<div class="ci-prog"><div class="trilho" role="progressbar" aria-label="Doados" aria-valuemin="0" aria-valuemax="${it.precisa}" aria-valuenow="${feitos}"><i style="width:${(feitos / it.precisa) * 100}%"></i></div><small><b>${feitos} de ${it.precisa}</b> doados${resta ? `<span class="ci-falta"> · faltam ${resta}</span>` : ""}</small></div>` : "";
   let acoes;
   if (completo) acoes = `<div class="ci-obrigado">${icone("presente")}<span><b>Item doado</b>Obrigado a quem doou!</span></div>`;
   else if (!aberto) acoes = `<button class="btn" type="button" disabled>Em breve</button>`;
   else if (completo) acoes = `<button class="btn" type="button" disabled>${icone("check")} Já doado</button>`;
   else if (noCarrinho) acoes = `<div class="ci-na-lista"><span>${icone("check")} Na sua lista</span><div class="qtd mini" data-qtd-item="${it.id}"><button type="button" data-menos aria-label="Diminuir">${icone("menos")}</button><input type="number" min="1" inputmode="numeric" aria-label="Quantidade de ${esc(it.nome)}"><button type="button" data-mais aria-label="Aumentar">${icone("mais")}</button></div></div>`;
-  else acoes = `<button class="btn btn-doar" type="button" data-doar="${it.id}">${icone("presente")} Doar</button>`;
+  else acoes = `<button class="btn btn-doar" type="button" data-doar="${it.id}">${icone("presente")} ${it.cota ? "Doar uma cota" : "Doar"}</button>`;
   return `<article class="card-item${completo ? " completo" : ""}" data-card="${it.id}">
-    <button type="button" class="ci-foto" data-ampliar="${it.id}" aria-label="Ampliar: ${esc(it.nome)}"><img src="${esc(it.foto)}" alt="${esc(it.nome)}" loading="lazy" decoding="async">${selo}</button>
+    <button type="button" class="ci-foto" data-ampliar="${it.id}" aria-label="Ampliar: ${esc(it.nome)}"><img src="${esc(it.foto)}" alt="${esc(it.nome)}" loading="lazy" decoding="async">${selo}${it.cota && !completo ? `<span class="ci-cota${it.cota >= 50000 ? " grande" : ""}">Cotas de ${brl(it.cota).replace(",00", "")}</span>` : ""}</button>
     <div class="ci-corpo">
       ${it.local ? `<span class="ci-local">${esc(it.local)}</span>` : ""}
       <h3 class="ci-nome">${esc(it.nome)}</h3>
-      ${it.medida ? `<span class="ci-medida">${esc(it.medida)}</span>` : ""}
+      ${it.cota ? `<span class="ci-medida">${esc(it.medida || `${it.qtdItem} ${it.qtdItem === 1 ? "unidade" : "unidades"} de ${brl(it.precoItem)}`)}</span>` : it.medida ? `<span class="ci-medida">${esc(it.medida)}</span>` : ""}
       <div class="ci-preco">${preco}</div>
       ${prog}
       <div class="ci-acoes">${acoes}</div>
@@ -1361,7 +1391,7 @@ function doar(id) {
   if (!itemAberto(it) || !falta(it)) return;
   if (!naLista(id)) st.lista.push({ id, qtd: 1 });
   salvarLista(); pintarGrade(); pintarLista();
-  aviso(`${it.nome} na sua lista.`);
+  aviso(it.cota ? `Uma cota de ${it.nome.toLowerCase()} na sua lista.` : `${it.nome} na sua lista.`);
 }
 function mudarQtd(id, v) {
   const x = naLista(id), it = itemDe(id);

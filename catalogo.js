@@ -8,6 +8,9 @@
      preco    valor de UMA unidade, em centavos (ex.: 45000 = R$ 450,00)
      precisa  quantas unidades o templo precisa. null = quantidade a definir
      doado    true quando o item já foi doado (aparece como "Doado" e não recebe mais doação)
+     cota     valor de uma cota, em centavos (10000 = R$ 100, 50000 = R$ 500). Com cota, o item é doado em cotas,
+              como numa lista de casamento: o total do item (preço × quantidade) vira um número inteiro de cotas
+              (arredondado para cima) e cada cota aparece como um tijolinho no muro do cartão.
      foto     arquivo em fotos/itens (quadrado, 640 × 640)
    O site conta sozinho quantas unidades já foram doadas pela página (boleto registrado ou pagamento confirmado). */
 
@@ -26,13 +29,13 @@ const item = (id, nome, local, preco, precisa, extra = {}) =>
 
 export const ITENS = [
   // ---------- portas e janelas ----------
-  item("portas", "Porta de madeira", "Templo, Sala do Vegetal e Berçário", 328333, 6),
-  item("janelas-templo", "Janela de madeira", "Templo", 50000, 4),
-  item("janelas-bercario", "Janela de correr", "Berçário e Sala do Vegetal", 157533, 3),
+  item("portas", "Porta de madeira", "Templo, Sala do Vegetal e Berçário", 328333, 6, { cota: 50000 }),
+  item("janelas-templo", "Janela de madeira", "Templo", 50000, 4, { cota: 50000 }),
+  item("janelas-bercario", "Janela de correr", "Berçário e Sala do Vegetal", 157533, 3, { cota: 50000 }),
 
   // ---------- móveis do Templo ----------
-  item("cadeira-dirigente", "Cadeira do dirigente", "Templo", 150000, 1),
-  item("cadeiras-mesa", "Cadeira para a mesa", "Templo", 30000, 6),
+  item("cadeira-dirigente", "Cadeira do dirigente", "Templo", 150000, 1, { cota: 50000 }),
+  item("cadeiras-mesa", "Cadeira para a mesa", "Templo", 30000, 6, { cota: 10000 }),
   item("mesa", "Mesa de madeira maciça", "Templo", 350000, 1, { doado: true }),
 
   // ---------- iluminação ----------
@@ -43,43 +46,52 @@ export const ITENS = [
   item("high-bay", "Luminárias High Bay", "Templo", 80000, 1, { doado: true, medida: "Conjunto" }),
 
   // ---------- elétrica ----------
-  item("tomadas-interruptores", "Tomadas e interruptores", "", 3000, 30),
+  item("tomadas-interruptores", "Tomadas e interruptores", "", 3000, 30, { cota: 10000 }),
   item("caixa-piso", "Caixa de tomada de piso", "Templo", 10000, 1),
 
   // ---------- bancadas, pias e cubas ----------
-  item("bancada-banheiro", "Bancada de granito", "Banheiro do Berçário", 75000, 1),
-  item("bancada-copa", "Bancada de granito", "Copa do Berçário", 80000, 1),
-  item("pia-inox-sv", "Pia inox", "Sala do Vegetal", 200000, 2),
+  item("bancada-banheiro", "Bancada de granito", "Banheiro do Berçário", 75000, 1, { cota: 10000 }),
+  item("bancada-copa", "Bancada de granito", "Copa do Berçário", 80000, 1, { cota: 10000 }),
+  item("pia-inox-sv", "Pia inox", "Sala do Vegetal", 200000, 2, { cota: 50000 }),
   item("cuba-copa", "Cuba inox de embutir", "Copa do Berçário", 12000, 1),
   item("cuba-embutir", "Cuba de louça de embutir", "Banheiro do Berçário", 10000, 1),
 
   // ---------- torneiras, registros e instalação ----------
   item("torneira-banheiro", "Torneira de lavatório", "Banheiro do Berçário", 10000, 1),
   item("torneira-pia", "Torneira para pia", "Sala do Vegetal e Berçário", 10000, 3),
-  item("registros", "Registro de água", "Sala do Vegetal e Berçário", 13000, 4),
+  item("registros", "Registro de água", "Sala do Vegetal e Berçário", 13000, 4, { cota: 10000 }),
   item("acabamento-rp", "Acabamento de registro de pressão", "", 1589, 1),
   item("kit-instalacao", "Kit de instalação para pias e vaso", "", 4000, 4),
 
   // ---------- banheiro ----------
-  item("caixa-celite", "Vaso sanitário", "Banheiro do Berçário", 45000, 1),
+  item("caixa-celite", "Vaso sanitário", "Banheiro do Berçário", 45000, 1, { cota: 10000 }),
   item("chuveiro", "Chuveiro elétrico", "Banheiro do Berçário", 8000, 1),
-  item("box-vidro", "Box de vidro de 2 folhas", "Banheiro do Berçário", 100000, 1),
+  item("box-vidro", "Box de vidro de 2 folhas", "Banheiro do Berçário", 100000, 1, { cota: 50000 }),
   item("ralo-linear", "Ralo linear", "Sala do Vegetal", 12000, 1),
   item("ralo-quadrado", "Ralo quadrado", "Berçário", 3000, 2),
   item("kit-acessorios", "Kit de acessórios para banheiro", "", 6000, 1),
   item("lixeiras", "Lixeira", "", 3500, 3),
 
   // ---------- piso e revestimento ----------
-  item("piso", "Piso", "Banheiro do Berçário e Sala do Vegetal", 8000, 86, { unidade: "m²", medida: "86,06 m² no total" }),
+  item("piso", "Piso", "Banheiro do Berçário e Sala do Vegetal", 8000, 86, { unidade: "m²", medida: "86,06 m² no total", cota: 10000 }),
   item("azulejo", "Azulejo cerâmico decorado", "Templo", 30000, 1, { doado: true }),
 
   // ---------- Berçário ----------
-  item("frigobar", "Frigobar", "Berçário", 80000, 1),
-  item("microondas", "Micro-ondas", "Berçário", 49900, 1),
-  item("filtro", "Filtro de água", "Berçário", 28000, 1),
-  item("poltronas", "Poltrona de amamentação", "Berçário", 32000, 2),
+  item("frigobar", "Frigobar", "Berçário", 80000, 1, { cota: 10000 }),
+  item("microondas", "Micro-ondas", "Berçário", 49900, 1, { cota: 10000 }),
+  item("filtro", "Filtro de água", "Berçário", 28000, 1, { cota: 10000 }),
+  item("poltronas", "Poltrona de amamentação", "Berçário", 32000, 2, { cota: 10000 }),
   item("trocador", "Trocador", "Berçário", 7000, 1),
 ];
+
+/* Itens em cotas: daqui em diante preco/precisa contam cotas (é o que a página, o servidor e o painel usam);
+   o preço e a quantidade originais do item ficam em precoItem/qtdItem para mostrar no cartão. */
+for (const [i, it] of ITENS.entries()) {
+  if (!it.cota || it.doado) continue;
+  const total = it.preco * it.precisa;
+  ITENS[i] = { ...it, precoItem: it.preco, qtdItem: it.precisa, unidadeItem: it.unidade, preco: it.cota, precisa: Math.ceil(total / it.cota), unidade: "cota",
+    nomeDoacao: `${it.nome} (cota de R$ ${it.cota / 100})` };
+}
 
 export const itemDe = (id) => ITENS.find((i) => i.id === id) || null;
 // só dá para doar quando o item tem preço e quantidade e ainda não foi doado

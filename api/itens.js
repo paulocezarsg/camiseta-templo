@@ -37,7 +37,7 @@ async function lerSacola(lista) {
     if (!falta) throw new HttpError(409, `“${it.nome}” já foi todo doado. Obrigado! Tire-o da lista para continuar.`, { item: it.id, falta: 0 });
     if (qtd > falta) throw new HttpError(409, `De “${it.nome}” faltam só ${falta}. Ajuste a quantidade para continuar.`, { item: it.id, falta });
   }
-  const itens = [...juntos.values()].map(({ it, qtd }) => ({ id: it.id, nome: it.nome, unidade: it.unidade, qtd, unitario: it.preco }));
+  const itens = [...juntos.values()].map(({ it, qtd }) => ({ id: it.id, nome: it.nomeDoacao || it.nome, unidade: it.unidade, qtd, unitario: it.preco }));
   return { itens, total: itens.reduce((s, i) => s + i.unitario * i.qtd, 0), unidades: itens.reduce((s, i) => s + i.qtd, 0) };
 }
 
