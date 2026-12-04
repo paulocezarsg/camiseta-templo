@@ -8,7 +8,7 @@
      preco    valor de UMA unidade, em centavos (ex.: 45000 = R$ 450,00)
      precisa  quantas unidades o templo precisa. null = quantidade a definir
      doado    true quando o item já foi doado (aparece como "Doado" e não recebe mais doação)
-     cota     valor de uma cota, em centavos (10000 = R$ 100, 30000 = R$ 300, 50000 = R$ 500, 150000 = R$ 1.500). Com cota, o item é doado em cotas,
+     cota     valor de uma cota, em centavos (3000 = R$ 30, 10000 = R$ 100, 30000 = R$ 300, 50000 = R$ 500, 150000 = R$ 1.500). Com cota, o item é doado em cotas,
               como numa lista de casamento: o total do item (preço × quantidade) vira um número inteiro de cotas
               (arredondado para cima) e cada cota aparece como uma parte da barra do cartão.
      foto     arquivo em fotos/itens (quadrado, 640 × 640)
@@ -47,7 +47,7 @@ export const ITENS = [
   item("high-bay", "Luminárias High Bay", "Templo", 80000, 1, { doado: true, medida: "Conjunto" }),
 
   // ---------- elétrica ----------
-  item("tomadas-interruptores", "Tomadas e interruptores", "", 3000, 30, { cota: 10000 }),
+  item("tomadas-interruptores", "Tomadas e interruptores", "", 3000, 30, { cota: 3000 }),
   item("caixa-piso", "Caixa de tomada de piso", "Templo", 10000, 1),
 
   // ---------- bancadas, pias e cubas ----------
