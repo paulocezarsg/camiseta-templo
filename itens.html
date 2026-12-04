@@ -1215,7 +1215,7 @@ const st = {
   cadastro: (() => { const c = guardado.ler("eb-cadastro", null); return c && typeof c.id === "string" && typeof c.nome === "string" ? c : null; })(),
 };
 const salvarLista = () => guardado.gravar("eb-doacao", st.lista);
-const doados = (it) => st.vendidos[it.id] || 0;
+const doados = (it) => (it.doado ? it.precisa || 1 : st.vendidos[it.id] || 0);
 const falta = (it) => (itemAberto(it) ? Math.max(0, it.precisa - doados(it)) : 0);
 const naLista = (id) => st.lista.find((x) => x.id === id);
 const totalLista = () => st.lista.reduce((s, x) => s + itemDe(x.id).preco * x.qtd, 0);
@@ -1280,25 +1280,27 @@ function ligarCena() {
 
 /* ===================== catálogo ===================== */
 function pintarMeta() {
-  const abertos = ITENS.filter(itemAberto);
-  const meta = abertos.reduce((s, it) => s + it.preco * it.precisa, 0);
-  const arrecadado = abertos.reduce((s, it) => s + it.preco * Math.min(doados(it), it.precisa), 0);
-  const completos = abertos.filter((it) => !falta(it)).length, pct = meta ? Math.min(100, (arrecadado / meta) * 100) : 0;
+  const abertos = ITENS.filter(itemAberto), comValor = ITENS.filter((it) => itemAberto(it) || (it.doado && it.preco));
+  const meta = comValor.reduce((s, it) => s + it.preco * (it.precisa || 1), 0);
+  const arrecadado = comValor.reduce((s, it) => s + it.preco * Math.min(doados(it), it.precisa || 1), 0);
+  const completos = comValor.filter((it) => it.doado || !falta(it)).length, pct = meta ? Math.min(100, (arrecadado / meta) * 100) : 0;
   $("[data-meta]").hidden = !abertos.length;
   $("[data-meta]").innerHTML = `<div class="fm-num"><b>${brl(arrecadado)}</b><span>doados de ${brl(meta)}</span></div>
     <div class="fm-barra"><small>${Math.round(pct)}% da lista</small><div class="trilho" role="progressbar" aria-label="Lista doada" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct)}"><i style="width:${pct}%"></i></div></div>
-    <div class="fm-num fm-dir"><b>${completos} de ${abertos.length}</b><span>itens completos</span></div>`;
+    <div class="fm-num fm-dir"><b>${completos} de ${comValor.length}</b><span>itens completos</span></div>`;
   $("[data-aviso-definir]").hidden = abertos.length > 0;
 }
-const ORDENS = { lista: () => 0, menor: (a, b) => a.preco - b.preco, maior: (a, b) => b.preco - a.preco, falta: (a, b) => falta(b) * b.preco - falta(a) * a.preco };
+const grupo = (it) => (itemAberto(it) ? 0 : it.doado ? 1 : 2);
+const ORDENS = { lista: () => 0, menor: (a, b) => grupo(a) - grupo(b) || a.preco - b.preco, maior: (a, b) => grupo(a) - grupo(b) || b.preco - a.preco, falta: (a, b) => grupo(a) - grupo(b) || falta(b) * b.preco - falta(a) * a.preco };
 function cardItem(it) {
   const aberto = itemAberto(it), resta = falta(it), feitos = Math.min(doados(it), it.precisa || 0), noCarrinho = naLista(it.id);
-  const completo = aberto && !resta;
+  const completo = it.doado || (aberto && !resta), comValor = aberto || (it.doado && it.preco);
   const selo = completo ? `<span class="ci-selo ok">${icone("check")} Doado</span>` : aberto && resta <= 2 && it.precisa > 2 ? `<span class="ci-selo">Faltam ${resta}</span>` : "";
-  const preco = aberto ? `<b>${brl(it.preco)}</b>${it.unidade !== "unidade" ? `<small>/ ${esc(it.unidade)}</small>` : ""}` : `<span class="definir">Valor a definir</span>`;
-  const prog = aberto ? `<div class="ci-prog"><div class="trilho" role="progressbar" aria-label="Doados" aria-valuemin="0" aria-valuemax="${it.precisa}" aria-valuenow="${feitos}"><i style="width:${(feitos / it.precisa) * 100}%"></i></div><small><b>${feitos} de ${it.precisa}</b> doados${resta ? `<span class="ci-falta"> · faltam ${resta}</span>` : ""}</small></div>` : "";
+  const preco = comValor ? `<b>${brl(it.preco)}</b>${it.unidade !== "unidade" ? `<small>/ ${esc(it.unidade)}</small>` : ""}` : `<span class="definir">Valor em orçamento</span>`;
+  const prog = it.doado ? `<div class="ci-prog"><div class="trilho"><i style="width:100%"></i></div><small><b>Doado</b>${it.precisa > 1 ? ` · ${it.precisa} unidades` : ""}</small></div>` : aberto ? `<div class="ci-prog"><div class="trilho" role="progressbar" aria-label="Doados" aria-valuemin="0" aria-valuemax="${it.precisa}" aria-valuenow="${feitos}"><i style="width:${(feitos / it.precisa) * 100}%"></i></div><small><b>${feitos} de ${it.precisa}</b> doados${resta ? `<span class="ci-falta"> · faltam ${resta}</span>` : ""}</small></div>` : "";
   let acoes;
-  if (!aberto) acoes = `<button class="btn" type="button" disabled>Em breve</button>`;
+  if (completo) acoes = `<button class="btn" type="button" disabled>${icone("check")} Já doado</button>`;
+  else if (!aberto) acoes = `<button class="btn" type="button" disabled>Em breve</button>`;
   else if (completo) acoes = `<button class="btn" type="button" disabled>${icone("check")} Já doado</button>`;
   else if (noCarrinho) acoes = `<div class="ci-na-lista"><span>${icone("check")} Na sua lista</span><div class="qtd mini" data-qtd-item="${it.id}"><button type="button" data-menos aria-label="Diminuir">${icone("menos")}</button><input type="number" min="1" inputmode="numeric" aria-label="Quantidade de ${esc(it.nome)}"><button type="button" data-mais aria-label="Aumentar">${icone("mais")}</button></div></div>`;
   else acoes = `<button class="btn btn-doar" type="button" data-doar="${it.id}">${icone("presente")} Doar</button>`;
@@ -1315,7 +1317,7 @@ function cardItem(it) {
   </article>`;
 }
 function pintarGrade() {
-  const lista = ITENS.filter((it) => !st.soFalta || falta(it) || !itemAberto(it))
+  const lista = ITENS.filter((it) => !st.soFalta || (!it.doado && (falta(it) || !itemAberto(it))))
     .map((it, i) => ({ it, i })).sort((a, b) => ORDENS[st.ordem](a.it, b.it) || a.i - b.i).map((x) => x.it);
   $("[data-contagem]").textContent = `${plural(lista.length, "item", "itens")}${st.soFalta ? " ainda faltando" : ""}`;
   $("[data-grade]").innerHTML = lista.length ? lista.map(cardItem).join("") : `<div class="sem-itens">Tudo já foi doado. Obrigado!</div>`;
