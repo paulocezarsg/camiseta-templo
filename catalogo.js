@@ -43,6 +43,7 @@ export const ITENS = [
   item("pendente", "Luminária pendente", "Templo", 65000, 3, { doado: true }),
   item("arandela", "Arandela", "Templo", 15000, 8, { doado: true }),
   item("trilho-spots", "Trilho de spots", "Templo", 15000, 4, { doado: true }),
+  item("luminaria-quadro", "Luminária de parede para quadro", "Templo", 35000, 1, { doado: true }),
   item("high-bay", "Luminárias High Bay", "Templo", 80000, 1, { doado: true, medida: "Conjunto" }),
 
   // ---------- elétrica ----------
