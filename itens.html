@@ -893,6 +893,12 @@ body.travado .barra.ver{transform:translateY(calc(100% + 40px));opacity:0;pointe
 .ci-obrigado b{display:block;font:700 14px/1.2 var(--sans)}
 .ci-obrigado span{font-size:12px;line-height:1.3;color:#dff0dd}
 @media (max-width:560px){.ci-doado span{padding:8px 14px;font-size:13px;gap:6px}.ci-doado .ico{width:15px;height:15px}.ci-obrigado{padding:9px 10px;gap:8px}.ci-obrigado b{font-size:13px}.ci-obrigado span{font-size:11px}}
+/* boleto em até 12x: grade de parcelas mais compacta */
+[data-modal=checkout] .parc-ops{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+[data-modal=checkout] .parc{padding:10px 4px}
+[data-modal=checkout] .parc b{font-size:17px}
+[data-modal=checkout] .parc small{font-size:11.5px}
+@media (max-width:560px){[data-modal=checkout] .parc-ops{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* celular: filtros numa linha só */
 @media (max-width:700px){.filtros-linha{flex-direction:row;flex-wrap:nowrap;align-items:center;gap:10px}.contagem-itens{flex-basis:auto;font-size:13px;white-space:nowrap}.so-falta{font-size:12.5px;gap:6px;align-self:center}.so-falta input{width:16px;height:16px}.ordem span{display:none}.ordem select{height:36px;font-size:12.5px;padding:0 28px 0 12px}.filtros{padding-top:9px;padding-bottom:9px}}
 @media (max-width:360px){.contagem-itens{display:none}}

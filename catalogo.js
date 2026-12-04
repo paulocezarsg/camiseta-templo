@@ -17,7 +17,7 @@ export const CATALOGO = {
     // cartão pelo PagBank: até 12x sem juros para quem doa (os juros das parcelas ficam por conta do núcleo)
     cartao: { parcelasMax: 12, parcelasSemJuros: 12 },
     // boleto só para sócios (mesma lista da camiseta): o valor vai no boleto do mês subsequente
-    boleto: { parcelasMax: 3 },
+    boleto: { parcelasMax: 12 },
   },
 };
 
