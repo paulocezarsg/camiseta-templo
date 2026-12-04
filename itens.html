@@ -1021,7 +1021,7 @@ body.travado .barra.ver{transform:translateY(calc(100% + 40px));opacity:0;pointe
       <span class="olho olho-duplo">Os itens</span>
       <h2>O que o templo <em>precisa</em></h2>
       <p>Escolha um item, doe o valor e acompanhe quanto de cada um já foi doado.</p>
-      <div class="legenda-cotas"><span class="leg-barra" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span>Os itens maiores foram divididos em <b>cotas</b> (de R$ 100, R$ 500 ou R$ 1.500), como numa lista de casamento. <b>Cada parte da barra é uma cota</b>: escolha quantas quiser.</span></div>
+      <div class="legenda-cotas"><span class="leg-barra" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span>Os itens maiores foram divididos em <b>cotas</b> (de R$ 100 a R$ 1.500), como numa lista de casamento. <b>Cada parte da barra é uma cota</b>: escolha quantas quiser.</span></div>
     </div>
     <div class="aviso-definir" data-aviso-definir hidden><svg class="ico"><use href="#i-info"/></svg><span>Os valores e as quantidades dos itens estão sendo definidos. Em breve você poderá doar por aqui.</span></div>
     <div class="faixa-meta" data-meta></div>
@@ -1349,7 +1349,7 @@ function cardItem(it) {
   else if (noCarrinho) acoes = `<div class="ci-na-lista"><span>${icone("check")} Na sua lista</span><div class="qtd mini" data-qtd-item="${it.id}"><button type="button" data-menos aria-label="Diminuir">${icone("menos")}</button><input type="number" min="1" inputmode="numeric" aria-label="Quantidade de ${esc(it.nome)}"><button type="button" data-mais aria-label="Aumentar">${icone("mais")}</button></div></div>`;
   else acoes = `<button class="btn btn-doar" type="button" data-doar="${it.id}">${icone("presente")} ${it.cota ? "Doar uma cota" : "Doar"}</button>`;
   return `<article class="card-item${completo ? " completo" : ""}" data-card="${it.id}">
-    <button type="button" class="ci-foto" data-ampliar="${it.id}" aria-label="Ampliar: ${esc(it.nome)}"><img src="${esc(it.foto)}" alt="${esc(it.nome)}" loading="lazy" decoding="async">${selo}${it.cota && !completo ? `<span class="ci-cota${it.cota >= 50000 ? " grande" : ""}">Cotas de ${brl(it.cota).replace(",00", "")}</span>` : ""}</button>
+    <button type="button" class="ci-foto" data-ampliar="${it.id}" aria-label="Ampliar: ${esc(it.nome)}"><img src="${esc(it.foto)}" alt="${esc(it.nome)}" loading="lazy" decoding="async">${selo}${it.cota && !completo ? `<span class="ci-cota${it.cota >= 30000 ? " grande" : ""}">Cotas de ${brl(it.cota).replace(",00", "")}</span>` : ""}</button>
     <div class="ci-corpo">
       ${it.local ? `<span class="ci-local">${esc(it.local)}</span>` : ""}
       <h3 class="ci-nome">${esc(it.nome)}</h3>
