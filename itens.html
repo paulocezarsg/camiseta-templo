@@ -880,6 +880,19 @@ body.travado .barra.ver{transform:translateY(calc(100% + 40px));opacity:0;pointe
   .ci-preco b{font-size:17px}
   .btn-doar{padding:11px 10px;font-size:13.5px}
 }
+
+/* itens já doados: bem visíveis */
+.card-item.completo{border-color:#bfe0bf;background:linear-gradient(180deg,#fff 0,#f6fbf5 100%)}
+.card-item.completo .ci-foto img{opacity:.42;filter:grayscale(.35)}
+.ci-doado{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.ci-doado span{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:999px;background:#2f7a33;color:#fff;font:800 17px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;transform:rotate(-8deg);box-shadow:0 0 0 4px rgba(255,255,255,.9),0 16px 30px -12px rgba(31,90,35,.7)}
+.ci-doado .ico{width:20px;height:20px;stroke-width:2.6}
+.card-item.completo .ci-prog small b{color:#2f7a33}
+.ci-obrigado{display:flex;align-items:center;gap:10px;width:100%;padding:11px 14px;border-radius:14px;background:#2f7a33;color:#fff}
+.ci-obrigado .ico{flex:none;width:20px;height:20px}
+.ci-obrigado b{display:block;font:700 14px/1.2 var(--sans)}
+.ci-obrigado span{font-size:12px;line-height:1.3;color:#dff0dd}
+@media (max-width:560px){.ci-doado span{padding:8px 14px;font-size:13px;gap:6px}.ci-doado .ico{width:15px;height:15px}.ci-obrigado{padding:9px 10px;gap:8px}.ci-obrigado b{font-size:13px}.ci-obrigado span{font-size:11px}}
 /* celular: filtros numa linha só */
 @media (max-width:700px){.filtros-linha{flex-direction:row;flex-wrap:nowrap;align-items:center;gap:10px}.contagem-itens{flex-basis:auto;font-size:13px;white-space:nowrap}.so-falta{font-size:12.5px;gap:6px;align-self:center}.so-falta input{width:16px;height:16px}.ordem span{display:none}.ordem select{height:36px;font-size:12.5px;padding:0 28px 0 12px}.filtros{padding-top:9px;padding-bottom:9px}}
 @media (max-width:360px){.contagem-itens{display:none}}
@@ -1240,7 +1253,7 @@ function preencherTextos() {
   raiz.setProperty("--traco", `url("${PRODUTO.traco}")`);
   const textos = { "data-nucleo": EVENTO.nucleo, "data-frase": EVENTO.frase, "data-ano-atual": new Date().getFullYear(), "data-desenvolvedor": LOJA.desenvolvedor || "" };
   for (const [attr, txt] of Object.entries(textos)) $$(`[${attr}]`).forEach((el) => (el.textContent = txt));
-  $("[data-como-pagar]").textContent = [PAGBANK && `Pix ou cartão em até ${CARTAO.parcelasMax}x pelo PagBank`, BOLETO && `boleto em até ${BOLETO.parcelasMax}x para sócios`].filter(Boolean).join("; ") + ".";
+  $("[data-como-pagar]").textContent = [PAGBANK && `Pix ou ${`cartão em até ${CARTAO.parcelasMax}x${CARTAO.parcelasSemJuros >= CARTAO.parcelasMax ? " sem juros" : CARTAO.parcelasSemJuros > 1 ? ` (até ${CARTAO.parcelasSemJuros}x sem juros)` : ""}`} pelo PagBank`, BOLETO && `boleto em até ${BOLETO.parcelasMax}x para sócios`].filter(Boolean).join("; ") + ".";
   $$("[data-raios]").forEach((el) => (el.innerHTML = raios({ n: 73, r1: 250, traco: 1.3 })));
   // o templo
   const figura = (f, cls) => `<figure class="foto-templo ${cls} aparece"><button type="button" data-foto="${esc(f.src)}" data-legenda="${esc(f.legenda)}" aria-label="Ampliar: ${esc(f.legenda)}"><img src="${esc(f.src)}" alt="${esc(f.legenda)}" loading="lazy" decoding="async"><span class="lupa">${icone("zoom")}</span></button></figure>`;
@@ -1295,11 +1308,11 @@ const ORDENS = { lista: () => 0, menor: (a, b) => grupo(a) - grupo(b) || a.preco
 function cardItem(it) {
   const aberto = itemAberto(it), resta = falta(it), feitos = Math.min(doados(it), it.precisa || 0), noCarrinho = naLista(it.id);
   const completo = it.doado || (aberto && !resta), comValor = aberto || (it.doado && it.preco);
-  const selo = completo ? `<span class="ci-selo ok">${icone("check")} Doado</span>` : aberto && resta <= 2 && it.precisa > 2 ? `<span class="ci-selo">Faltam ${resta}</span>` : "";
+  const selo = completo ? `<span class="ci-doado" aria-hidden="true"><span>${icone("check")}Doado</span></span>` : aberto && resta <= 2 && it.precisa > 2 ? `<span class="ci-selo">Faltam ${resta}</span>` : "";
   const preco = comValor ? `<b>${brl(it.preco)}</b>${it.unidade !== "unidade" ? `<small>/ ${esc(it.unidade)}</small>` : ""}` : `<span class="definir">Valor em orçamento</span>`;
   const prog = it.doado ? `<div class="ci-prog"><div class="trilho"><i style="width:100%"></i></div><small><b>Doado</b>${it.precisa > 1 ? ` · ${it.precisa} unidades` : ""}</small></div>` : aberto ? `<div class="ci-prog"><div class="trilho" role="progressbar" aria-label="Doados" aria-valuemin="0" aria-valuemax="${it.precisa}" aria-valuenow="${feitos}"><i style="width:${(feitos / it.precisa) * 100}%"></i></div><small><b>${feitos} de ${it.precisa}</b> doados${resta ? `<span class="ci-falta"> · faltam ${resta}</span>` : ""}</small></div>` : "";
   let acoes;
-  if (completo) acoes = `<button class="btn" type="button" disabled>${icone("check")} Já doado</button>`;
+  if (completo) acoes = `<div class="ci-obrigado">${icone("presente")}<span><b>Item doado</b>Obrigado a quem doou!</span></div>`;
   else if (!aberto) acoes = `<button class="btn" type="button" disabled>Em breve</button>`;
   else if (completo) acoes = `<button class="btn" type="button" disabled>${icone("check")} Já doado</button>`;
   else if (noCarrinho) acoes = `<div class="ci-na-lista"><span>${icone("check")} Na sua lista</span><div class="qtd mini" data-qtd-item="${it.id}"><button type="button" data-menos aria-label="Diminuir">${icone("menos")}</button><input type="number" min="1" inputmode="numeric" aria-label="Quantidade de ${esc(it.nome)}"><button type="button" data-mais aria-label="Aumentar">${icone("mais")}</button></div></div>`;
@@ -1451,7 +1464,7 @@ const regras = {
 };
 function pintarFormas() {
   const opcoes = [];
-  if (PAGBANK) opcoes.push({ id: "pagbank", ico: "cartao", titulo: "Pix ou cartão", sub: `Para todos, pelo PagBank · cartão em até ${CARTAO.parcelasMax}x${CARTAO.parcelasSemJuros > 1 ? ` (até ${CARTAO.parcelasSemJuros}x sem juros)` : ""}` });
+  if (PAGBANK) opcoes.push({ id: "pagbank", ico: "cartao", titulo: "Pix ou cartão", sub: `Para todos, pelo PagBank · ${`cartão em até ${CARTAO.parcelasMax}x${CARTAO.parcelasSemJuros >= CARTAO.parcelasMax ? " sem juros" : CARTAO.parcelasSemJuros > 1 ? ` (até ${CARTAO.parcelasSemJuros}x sem juros)` : ""}`}` });
   if (BOLETO) opcoes.push({ id: "boleto", ico: "boleto", titulo: `Boleto${BOLETO.parcelasMax > 1 ? ` em até ${BOLETO.parcelasMax}x` : ""}`, sub: "Para sócios do Núcleo Estrela Bonita" });
   $("[data-formas]").hidden = opcoes.length < 2;
   $("[data-formas]").innerHTML = opcoes.map((o) => `<label class="forma"><input type="radio" name="forma" value="${o.id}"${o.id === st.forma ? " checked" : ""}><span class="forma-ico">${icone(o.ico)}</span><span class="forma-txt"><b>${esc(o.titulo)}</b><small>${esc(o.sub)}</small></span></label>`).join("");
@@ -1472,7 +1485,7 @@ function pintarCadastro() {
 }
 function pintarResumoCheckout() {
   const total = totalLista();
-  const pag = st.forma === "boleto" ? (st.parcelas === 1 ? "Boleto à vista" : `Boleto em ${st.parcelas}x de ${brl(parcelasDe(total, st.parcelas).at(-1))}`) : `Pix ou cartão em até ${CARTAO.parcelasMax}x`;
+  const pag = st.forma === "boleto" ? (st.parcelas === 1 ? "Boleto à vista" : `Boleto em ${st.parcelas}x de ${brl(parcelasDe(total, st.parcelas).at(-1))}`) : `Pix ou ${`cartão em até ${CARTAO.parcelasMax}x${CARTAO.parcelasSemJuros >= CARTAO.parcelasMax ? " sem juros" : CARTAO.parcelasSemJuros > 1 ? ` (até ${CARTAO.parcelasSemJuros}x sem juros)` : ""}`}`;
   $("[data-resumo-checkout]").innerHTML = `<div><span>Pagamento</span><b>${esc(pag)}</b></div><div class="total"><span>Total</span><b>${brl(total)}</b></div>`;
 }
 function pintarCheckout() {

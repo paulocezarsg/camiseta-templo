@@ -5,7 +5,7 @@
      local    onde o item vai (aparece no cartão); "" se não houver
      medida   detalhe opcional (aparece embaixo do nome)
      unidade  como o item é contado ("unidade", "m²"...)
-     preco    valor de UMA unidade, em centavos (ex.: 45000 = R$ 450,00). null = "valor em orçamento" (não dá para doar ainda)
+     preco    valor de UMA unidade, em centavos (ex.: 45000 = R$ 450,00)
      precisa  quantas unidades o templo precisa. null = quantidade a definir
      doado    true quando o item já foi doado (aparece como "Doado" e não recebe mais doação)
      foto     arquivo em fotos/itens (quadrado, 640 × 640)
@@ -14,8 +14,8 @@
 export const CATALOGO = {
   titulo: "Itens para os nossos espaços",
   pagamento: {
-    // cartão pelo PagBank: até parcelasMax vezes; até parcelasSemJuros o núcleo assume os juros
-    cartao: { parcelasMax: 10, parcelasSemJuros: 3 },
+    // cartão pelo PagBank: até 12x sem juros para quem doa (os juros das parcelas ficam por conta do núcleo)
+    cartao: { parcelasMax: 12, parcelasSemJuros: 12 },
     // boleto só para sócios (mesma lista da camiseta): o valor vai no boleto do mês subsequente
     boleto: { parcelasMax: 3 },
   },
@@ -79,13 +79,6 @@ export const ITENS = [
   item("filtro", "Filtro de água", "Berçário", 28000, 1),
   item("poltronas", "Poltrona de amamentação", "Berçário", 32000, 2),
   item("trocador", "Trocador", "Berçário", 7000, 1),
-
-  // ---------- obras (valor em orçamento) ----------
-  item("pintura", "Pintura", "Templo e Berçário", null, null),
-  item("encanamento", "Encanamento", "", null, null),
-  item("fiacao", "Fiação elétrica", "", null, null),
-  item("resina-piso", "Resina para o piso", "Templo", null, null),
-  item("instalacao-piso", "Instalação do piso", "", null, null),
 ];
 
 export const itemDe = (id) => ITENS.find((i) => i.id === id) || null;
