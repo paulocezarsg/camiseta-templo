@@ -53,7 +53,7 @@
       ]
     }
   ],
-  "rewrites": [
+  "redirects": [
     {
       "source": "/",
       "has": [
@@ -62,10 +62,9 @@
           "value": "obra-estrelabonita.vercel.app"
         }
       ],
-      "destination": "/itens"
-    }
-  ],
-  "redirects": [
+      "destination": "/itens",
+      "permanent": false
+    },
     {
       "source": "/itens",
       "has": [
@@ -74,7 +73,7 @@
           "value": "camiseta-templo.vercel.app"
         }
       ],
-      "destination": "https://obra-estrelabonita.vercel.app/",
+      "destination": "https://obra-estrelabonita.vercel.app/itens",
       "permanent": false
     }
   ]
